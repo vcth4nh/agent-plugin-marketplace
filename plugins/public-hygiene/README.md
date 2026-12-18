@@ -42,21 +42,21 @@ name can therefore escape detection; PASS does not establish release approval.
 Claude Code:
 
 ```
-/plugin marketplace add vcth4nh/vct-claude-marketplace
-/plugin install public-hygiene@vct-public
+/plugin marketplace add vcth4nh/agent-plugin-marketplace
+/plugin install public-hygiene@vct-agent-plugins
 ```
 
 Codex:
 
 ```bash
-codex plugin marketplace add vcth4nh/vct-claude-marketplace
-codex plugin add public-hygiene@vct-public
+codex plugin marketplace add vcth4nh/agent-plugin-marketplace
+codex plugin add public-hygiene@vct-agent-plugins
 ```
 
 Antigravity (`agy`):
 
 ```bash
-agy plugin install https://github.com/vcth4nh/vct-claude-marketplace/tree/main/plugins/public-hygiene
+agy plugin install https://github.com/vcth4nh/agent-plugin-marketplace/tree/main/plugins/public-hygiene
 ```
 
 Start a new session after installation. All three harnesses use the same

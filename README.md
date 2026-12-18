@@ -1,4 +1,4 @@
-# vct-claude-marketplace
+# agent-plugin-marketplace
 
 Public agent skills and plugins by [@vcth4nh](https://github.com/vcth4nh).
 
@@ -7,23 +7,23 @@ Public agent skills and plugins by [@vcth4nh](https://github.com/vcth4nh).
 Claude Code:
 
 ```
-/plugin marketplace add vcth4nh/vct-claude-marketplace
-/plugin install <plugin-name>@vct-public
+/plugin marketplace add vcth4nh/agent-plugin-marketplace
+/plugin install <plugin-name>@vct-agent-plugins
 ```
 
 Codex:
 
 ```bash
-codex plugin marketplace add vcth4nh/vct-claude-marketplace
-codex plugin add anti-slop@vct-public
-codex plugin add public-hygiene@vct-public
+codex plugin marketplace add vcth4nh/agent-plugin-marketplace
+codex plugin add anti-slop@vct-agent-plugins
+codex plugin add public-hygiene@vct-agent-plugins
 ```
 
 Antigravity (`agy`):
 
 ```bash
-agy plugin install https://github.com/vcth4nh/vct-claude-marketplace/tree/main/plugins/anti-slop
-agy plugin install https://github.com/vcth4nh/vct-claude-marketplace/tree/main/plugins/public-hygiene
+agy plugin install https://github.com/vcth4nh/agent-plugin-marketplace/tree/main/plugins/anti-slop
+agy plugin install https://github.com/vcth4nh/agent-plugin-marketplace/tree/main/plugins/public-hygiene
 ```
 
 Start a new session after installation. Both plugins share

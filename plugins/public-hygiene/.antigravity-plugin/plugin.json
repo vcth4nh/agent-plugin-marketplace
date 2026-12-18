@@ -7,7 +7,7 @@
   "author": {
     "name": "vcth4nh"
   },
-  "repository": "https://github.com/vcth4nh/vct-claude-marketplace",
+  "repository": "https://github.com/vcth4nh/agent-plugin-marketplace",
   "license": "CC-BY-SA-4.0",
   "keywords": ["leak", "sanitize", "public", "hygiene", "review", "paper", "audience", "context", "slides", "clarity", "documentation", "doc-care", "skill"],
   "suggestedPrompts": [

@@ -27,21 +27,21 @@ technical terms such as "test harness" and conventional wording such as
 Claude Code:
 
 ```
-/plugin marketplace add vcth4nh/vct-claude-marketplace
-/plugin install anti-slop@vct-public
+/plugin marketplace add vcth4nh/agent-plugin-marketplace
+/plugin install anti-slop@vct-agent-plugins
 ```
 
 Codex:
 
 ```bash
-codex plugin marketplace add vcth4nh/vct-claude-marketplace
-codex plugin add anti-slop@vct-public
+codex plugin marketplace add vcth4nh/agent-plugin-marketplace
+codex plugin add anti-slop@vct-agent-plugins
 ```
 
 Antigravity (`agy`):
 
 ```bash
-agy plugin install https://github.com/vcth4nh/vct-claude-marketplace/tree/main/plugins/anti-slop
+agy plugin install https://github.com/vcth4nh/agent-plugin-marketplace/tree/main/plugins/anti-slop
 ```
 
 ## Usage
