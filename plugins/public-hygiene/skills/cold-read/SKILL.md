@@ -115,6 +115,8 @@ with nothing else in the report.
   `cold-reader` agent for subagent reviews.
 - **Codex:** invoke `$public-hygiene:cold-read`; start a fresh subagent
   with the linked reader instructions.
+- **Antigravity:** invoke `/cold-read`; use the bundled
+  `cold-reader` subagent via `invoke_subagent`.
 
 ## Ordering
 

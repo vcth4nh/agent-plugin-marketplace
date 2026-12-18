@@ -6,5 +6,9 @@
     "name": "vcth4nh"
   },
   "keywords": ["leak", "sanitize", "public", "hygiene", "review", "paper", "audience", "context", "slides", "clarity", "documentation", "doc-care", "skill"],
-  "license": "CC-BY-SA-4.0"
+  "license": "CC-BY-SA-4.0",
+  "agents": [
+    "./claude-agents/cold-reader.md",
+    "./claude-agents/external-reviewer.md"
+  ]
 }

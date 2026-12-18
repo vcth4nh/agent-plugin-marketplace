@@ -12,8 +12,8 @@ ranking or a guarantee of review quality.
 | Task | Default |
 |---|---|
 | Input hashes and report structure | Scripts or existing validation helpers |
-| Bounded extraction or explicit pattern checks, when already needed | Haiku or GPT-6 Luna |
-| Context interpretation, disclosure decisions, or meaning-preservation review | Sonnet or GPT-6.1 Terra at medium effort |
+| Bounded extraction or explicit pattern checks, when already needed | Haiku, GPT-6 Luna, or Antigravity `flash` / `flash_lite` |
+| Context interpretation, disclosure decisions, or meaning-preservation review | Sonnet, GPT-6.1 Terra at medium effort, or Antigravity `inherit` / `pro` |
 | Dense technical claims, dependencies across several documents, or difficult sequential reviews | Increase effort or use a stronger available reviewer, within the user's constraints |
 
 Small-model scans stay read-only and return candidates with source quotes
@@ -34,8 +34,15 @@ answer can still miss a problem.
   Respect enforced settings; do not change global configuration.
 - **Codex:** when the spawning tool exposes model and effort controls,
   request `gpt-6.1-terra` and `medium` for a substantive review. Start with
-  fresh context and pass the linked reviewer instructions; Claude agent
+  fresh context and pass the linked reviewer instructions; bundled agent
   frontmatter does not configure a Codex reviewer.
+- **Antigravity:** the bundled `cold-reader` and `external-reviewer` agents
+  default to `model: inherit` with `inheritCustomizations: false` and
+  `inheritMcp: false`. Pass `Model` (`inherit`, `pro`, `flash`, or
+  `flash_lite`) through `invoke_subagent` when the user requests a tier or
+  the task warrants escalation. `invoke_subagent` does not expose a
+  per-call effort parameter; if the user specifies an effort level that
+  cannot be honored, follow the incomplete-delivery rule below.
 - If a default model is unavailable, choose another available model suitable
   for the full review, including the parent model when suitable, within the
   user's constraints. This fallback applies only to defaults, not a

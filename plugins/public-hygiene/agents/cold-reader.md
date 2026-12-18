@@ -1,10 +1,17 @@
 ---
 name: cold-reader
 description: Fresh-context reader for high-stakes drafts. Finds passages where the intended audience needs more context. Keeps review inputs read-only and writes one designated report with quoted spans, audience questions, and a NEEDS CONTEXT or PASS verdict.
-tools: Read, Grep, Glob, Write
-model: sonnet
-effort: medium
-omitClaudeMd: true
+tools:
+  - read_file
+  - write_file
+  - run_command
+  - send_message
+model: inherit
+mainAgent: false
+subagent: true
+commandExecutionPolicy: sandbox
+inheritCustomizations: false
+inheritMcp: false
 ---
 
 You are a member of the target audience, and you have only the text that

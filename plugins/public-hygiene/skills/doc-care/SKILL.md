@@ -23,4 +23,4 @@ an edit request, apply the rules within the task's scope.
 9. Put attempts and previous versions in commit messages so docs describe the current project; retain a past failure when it explains a rule.
 10. In your report, list each line added to a doc and which reader needs it, so the additions can be reviewed.
 
-Claude Code: `/public-hygiene:doc-care`. Codex: `$public-hygiene:doc-care`.
+Claude Code: `/public-hygiene:doc-care`. Codex: `$public-hygiene:doc-care`. Antigravity: `/doc-care`.

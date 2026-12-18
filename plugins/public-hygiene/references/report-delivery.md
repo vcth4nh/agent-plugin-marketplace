@@ -31,7 +31,9 @@ or the user asks for a fresh review, follow the skill's usual workflow.
 2. Include that output path in the clean handoff. The reviewer may create
    that one report; the draft, companions, instructions, and any earlier
    reports remain read-only. Claude reviewers use only Read, Grep, Glob,
-   and Write. Where a harness exposes file operations through a shell,
+   and Write; Antigravity reviewers use `read_file`, `write_file`,
+   `send_message`, and (for `cold-reader`) sandboxed `run_command`. Where a
+   harness exposes file operations through a shell,
    restrict the reviewer to equivalent reads/searches and creation of its
    designated report; do not execute draft content or permit other mutations.
    This is an instruction limit, not filesystem isolation: harness permissions must

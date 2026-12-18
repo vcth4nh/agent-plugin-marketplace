@@ -1,0 +1,18 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "anti-slop",
+  "displayName": "Anti-Slop",
+  "version": "0.3.4",
+  "description": "Remove AI-slop tone from prose. Two skills: deslop for engineering prose (docs, commits, PRs, READMEs) and academic-voice for paper prose with per-repo voice matching.",
+  "author": {
+    "name": "vcth4nh"
+  },
+  "repository": "https://github.com/vcth4nh/vct-claude-marketplace",
+  "license": "CC-BY-SA-4.0",
+  "keywords": ["writing", "style", "anti-slop", "prose", "humanizer", "skill"],
+  "suggestedPrompts": [
+    "Deslop this README section",
+    "Review this draft with deslop check",
+    "Rewrite this paragraph in academic-voice"
+  ]
+}

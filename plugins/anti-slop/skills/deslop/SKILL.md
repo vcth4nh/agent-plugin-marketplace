@@ -43,7 +43,7 @@ Choose the mode from the user's request. Naming a path alone reads the file;
 an explicit request to edit it authorizes the write. A review-only request
 takes precedence over the default rewrite behavior.
 
-Claude Code: `/anti-slop:deslop`. Codex: `$anti-slop:deslop`.
+Claude Code: `/anti-slop:deslop`. Codex: `$anti-slop:deslop`. Antigravity: `/deslop`.
 
 ## Hard constraints
 

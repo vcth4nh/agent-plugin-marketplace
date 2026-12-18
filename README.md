@@ -19,12 +19,21 @@ codex plugin add anti-slop@vct-public
 codex plugin add public-hygiene@vct-public
 ```
 
+Antigravity (`agy`):
+
+```bash
+agy plugin install https://github.com/vcth4nh/vct-claude-marketplace/tree/main/plugins/anti-slop
+agy plugin install https://github.com/vcth4nh/vct-claude-marketplace/tree/main/plugins/public-hygiene
+```
+
 Start a new session after installation. `anti-slop` and `public-hygiene`
-share harness-agnostic instructions with brief Claude Code and Codex notes
-in each skill. `codex-exec` and `retrospect` remain Claude Code workflows.
+share harness-agnostic instructions with brief Claude Code, Codex, and
+Antigravity notes in each skill. `codex-exec` and `retrospect` remain
+Claude Code workflows.
 
 Claude Code invokes skills with `/plugin-name:skill-name`; Codex uses
-`$plugin-name:skill-name`. Natural-language requests work in either.
+`$plugin-name:skill-name`; Antigravity uses `/skill-name`.
+Natural-language requests work in all three.
 
 ## Plugins
 

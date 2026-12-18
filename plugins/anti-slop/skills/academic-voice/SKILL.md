@@ -72,7 +72,7 @@ Choose the mode from the user's request. Naming a path alone reads the file;
 an explicit request to edit it authorizes the write. A review-only request
 takes precedence over the default rewrite behavior.
 
-Claude Code: `/anti-slop:academic-voice`. Codex: `$anti-slop:academic-voice`.
+Claude Code: `/anti-slop:academic-voice`. Codex: `$anti-slop:academic-voice`. Antigravity: `/academic-voice`.
 
 ## Ordering
 

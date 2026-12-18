@@ -100,6 +100,8 @@ else in the report.
   `external-reviewer` agent for subagent reviews.
 - **Codex:** invoke `$public-hygiene:leak-check`; start a fresh subagent
   with the linked reviewer instructions.
+- **Antigravity:** invoke `/leak-check`; use the bundled
+  `external-reviewer` subagent via `invoke_subagent`.
 
 ## Ordering
 

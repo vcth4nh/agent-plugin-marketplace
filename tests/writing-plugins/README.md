@@ -74,7 +74,9 @@ incomplete, never a passing test.
 
 The preparation and report-assembly helpers have deterministic tests for
 byte preservation, forward excerpts, line endings, invalid input, ordered
-checkpoints, and refusal to overwrite existing files:
+checkpoints, and refusal to overwrite existing files; manifest tests also
+check Claude Code and Antigravity manifest alignment, agent body parity,
+and relative plugin links:
 
 ```sh
 python3 -m unittest discover -s tests/writing-plugins -p 'test_*.py' -v

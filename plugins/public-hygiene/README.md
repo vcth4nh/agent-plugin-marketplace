@@ -53,7 +53,13 @@ codex plugin marketplace add vcth4nh/vct-claude-marketplace
 codex plugin add public-hygiene@vct-public
 ```
 
-Start a new session after installation. Both harnesses use the same
+Antigravity (`agy`):
+
+```bash
+agy plugin install https://github.com/vcth4nh/vct-claude-marketplace/tree/main/plugins/public-hygiene
+```
+
+Start a new session after installation. All three harnesses use the same
 skills, rules, and reviewer instructions.
 
 ## Harness notes
@@ -64,16 +70,24 @@ skills, rules, and reviewer instructions.
 - **Codex:** invoke `$public-hygiene:doc-care`, `$public-hygiene:leak-check`, or
   `$public-hygiene:cold-read`. The review skills link the instructions for a
   fresh subagent to read, without inheriting the conversation.
+- **Antigravity:** invoke `/doc-care`, `/leak-check`, or `/cold-read`. The
+  bundled `external-reviewer` and `cold-reader` subagents provide the fresh
+  reviews.
 
 On Claude Code 2.1.271 or later, the bundled reviewers use `omitClaudeMd`
-to exclude initial user, project, and local instructions. This limits
-context carryover; it is not a sandbox. Managed policy and path-scoped
-instructions can still load. Reviewers must not use private definitions
-as evidence of what the audience knows. On either harness, an unavailable
-fresh reviewer leaves the independent check incomplete.
+to exclude initial user, project, and local instructions. Antigravity's
+bundled reviewers set `inheritCustomizations: false` and
+`inheritMcp: false` to exclude workspace rules, skills, hooks, and MCP
+servers. Neither is a sandbox: managed policy and path-scoped
+instructions can still load in Claude Code, and reviewers must not use
+private definitions as evidence of what the audience knows. On any
+harness, an unavailable fresh reviewer leaves the independent check
+incomplete.
 
 The bundled Claude reviewers default to Sonnet at medium effort. Codex
-parents request GPT-6.1 Terra at medium effort when available. Explicit
+parents request GPT-6.1 Terra at medium effort when available.
+Antigravity's bundled reviewers default to `model: inherit`; `pro`,
+`flash`, and `flash_lite` are selectable per subagent call. Explicit
 reviewer choices and enforced harness settings take precedence. Haiku and
 Luna are options for bounded extraction or pattern checks; substantive
 reviews go directly to the chosen reviewer. Difficult reviews can use more

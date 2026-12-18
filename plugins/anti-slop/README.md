@@ -38,6 +38,12 @@ codex plugin marketplace add vcth4nh/vct-claude-marketplace
 codex plugin add anti-slop@vct-public
 ```
 
+Antigravity (`agy`):
+
+```bash
+agy plugin install https://github.com/vcth4nh/vct-claude-marketplace/tree/main/plugins/anti-slop
+```
+
 ## Usage
 
 ```text
@@ -48,7 +54,7 @@ academic-voice paper/intro.tex
 Edit paper/intro.tex in place with academic-voice
 ```
 
-Claude Code uses `/anti-slop:<skill>`; Codex uses `$anti-slop:<skill>`.
+Claude Code uses `/anti-slop:<skill>`; Codex uses `$anti-slop:<skill>`; Antigravity uses `/<skill>`.
 
 Standalone rewrites include a change report. Naming a file alone reads it
 and returns a rewrite; asking to edit it applies the changes to the file
