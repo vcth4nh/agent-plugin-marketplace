@@ -128,6 +128,44 @@ class PluginManifestAndAgentTests(unittest.TestCase):
                 self.assertEqual(claude_fields["effort"], "medium")
                 self.assertEqual(claude_fields["omitClaudeMd"], "true")
 
+    def test_expected_skills_have_valid_frontmatter(self):
+        expected = {
+            "anti-slop": ["academic-voice", "deslop", "spoken-voice"],
+            "public-hygiene": ["cold-read", "doc-care", "leak-check", "package-check"],
+        }
+        for plugin, skills in expected.items():
+            plugin_dir = PLUGINS_ROOT / plugin
+            actual = sorted(p.parent.name for p in plugin_dir.glob("skills/*/SKILL.md"))
+            self.assertEqual(actual, skills, plugin)
+            for skill in skills:
+                fields, body = split_frontmatter(plugin_dir / "skills" / skill / "SKILL.md")
+                self.assertEqual(fields.get("name"), skill)
+                self.assertTrue(fields.get("description"))
+                self.assertTrue(body.strip())
+
+    def test_behavior_case_manifests_match_rubrics(self):
+        tests_dir = REPO_ROOT / "tests/writing-plugins"
+        rubrics = json.loads((tests_dir / "rubrics.json").read_text(encoding="utf-8"))
+        rubric_ids = [entry["id"] for entry in rubrics]
+        self.assertEqual(len(rubric_ids), len(set(rubric_ids)), "duplicate id in rubrics.json")
+
+        case_ids = []
+        for filename in ("cold-read.json", "anti-slop.json", "doc-care.json"):
+            cases = json.loads((tests_dir / filename).read_text(encoding="utf-8"))
+            ids = [entry["id"] for entry in cases]
+            self.assertEqual(len(ids), len(set(ids)), f"duplicate id in {filename}")
+            case_ids.extend(ids)
+        self.assertEqual(set(case_ids), set(rubric_ids))
+
+        leak_cases = json.loads((tests_dir / "leak-evidence.json").read_text(encoding="utf-8"))
+        leak_rubrics = json.loads(
+            (tests_dir / "leak-evidence-rubrics.json").read_text(encoding="utf-8")
+        )["cases"]
+        self.assertEqual(
+            [entry["id"] for entry in leak_cases],
+            [entry["id"] for entry in leak_rubrics],
+        )
+
     def test_relative_links_resolve_inside_supported_plugins(self):
         for plugin in AGY_PLUGINS:
             plugin_dir = PLUGINS_ROOT / plugin

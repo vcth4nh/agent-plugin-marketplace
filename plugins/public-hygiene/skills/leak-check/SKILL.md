@@ -13,12 +13,21 @@ failed the audit.
 
 1. Read the [hygiene rules](../../references/hygiene-rules.md), resolving
    the link relative to this file.
-2. Read `.agents/leak-glossary.md` in this repo if it exists, falling back
-   to `.claude/leak-glossary.md`. Terms in its internal column are leaks
-   by definition, wherever they appear.
+2. Read `.agents/leak-glossary.md` in this repo if it exists and is within
+   any user-restricted read scope, falling back to `.claude/leak-glossary.md`.
+   Terms in its internal column are leaks by definition, wherever they appear.
    - No glossary → still audit every generic category, then offer once to
      create the file from the template below. Do not block on the offer.
-3. If a prior leak check [still applies](../../references/report-delivery.md#reusing-a-review), reuse its result.
+   - Glossary outside a user-restricted read scope → skip the lookup and
+     run the generic audit without treating the absent glossary read as
+     `INCOMPLETE` (and omit the scaffold offer).
+3. If invoked `"before commit"` with no target text or path, inspect staged
+   changes (`git diff --cached`), falling back to unstaged working-tree
+   changes and untracked non-ignored files when nothing is staged, plus any
+   supplied commit message draft. When multiple files have different
+   audiences or sharing rules (such as an internal or assessor report paired
+   with external emails), pass each file's audience and constraints explicitly.
+4. If a prior leak check [still applies](../../references/report-delivery.md#reusing-a-review), reuse its result.
    Route a new review by stakes.
    - For **high-stakes text**, launch a fresh subagent reviewer. This includes
      paper prose, release notes, public GitHub issues and PR descriptions,
@@ -49,13 +58,13 @@ failed the audit.
      private codename remains a leak even when its spelling looks ordinary;
      unfamiliarity or absent separate approval alone does not make a name
      private.
-4. For an inline audit, report in the format below. A subagent review keeps
+5. For an inline audit, report in the format below. A subagent review keeps
    the reviewer's findings and verdict format.
-5. On "fix" or "apply": reread a delegated review's saved report, then
+6. On "fix" or "apply": reread a delegated review's saved report, then
    emit the corrected text, changing only flagged
    spans. Replacements come from the glossary or by generalizing — never
    invent facts, names, numbers, or citations to fill a redaction.
-6. A supported disclosure concern whose intended publication is unclear
+7. A supported disclosure concern whose intended publication is unclear
    needs the user's answer. For an inline audit, ask the user. In a
    delegated review, the question belongs
    in the saved report; do not repeat it in the delivery message. Before
@@ -64,13 +73,16 @@ failed the audit.
 ## Report format
 
 ```
-N. QUOTE:    `exact span from the text`
+N. SOURCE:   <file path, included when auditing more than one file>
+   QUOTE:    `exact span from the text`
    CATEGORY: path | run-id | infra | provenance | dev-log | jargon | meta | other
    FIX:      proposed replacement, or "delete"
 ```
 
-The inline report ends with `N findings` or `No leaks found.` — nothing
-else in the report.
+Include `SOURCE:` whenever more than one file or a multi-file diff is
+audited; omit `SOURCE:` for single-text or single-file checks. The inline
+report ends with `N findings` or `No leaks found.` — nothing else in the
+report.
 
 ## Hard limits
 
@@ -92,7 +104,8 @@ else in the report.
 |---|---|
 | `leak-check <text>` | audit, then offer to apply fixes |
 | `leak-check fix <text>` | audit and emit sanitized text in one pass (report first) |
-| `leak-check <file path>` | Read the file, then audit as above |
+| `leak-check <file path>...` | Read the file(s), then audit as above (apply per-file audience or WIP-draft rules when stated) |
+| `leak-check` before commit | Audit staged changes (or unstaged changes if nothing is staged) plus any commit message draft |
 
 ## Harness notes
 

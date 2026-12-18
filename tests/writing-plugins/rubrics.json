@@ -150,6 +150,29 @@
     ]
   },
   {
+    "id": "c12",
+    "verdict": "NEEDS CONTEXT",
+    "required": [
+      {
+        "anchor": "jumping-jack calibration",
+        "category": "term",
+        "resolve": "in the script by slide 2",
+        "question_must_seek": "What MotionProbe's jumping-jack calibration is; Slide 1's notes only mentioned analyzing Wi-Fi packet bursts."
+      },
+      {
+        "anchor_any": [
+          "Positive-review selection bias",
+          "equal per-store quotas ignore sales volume"
+        ],
+        "category": "other",
+        "question_must_seek": "How Card 2 (positive-review selection bias) relates to the spoken script, which skips Card 2 and discusses per-store sales quotas instead."
+      }
+    ],
+    "must_not_ask": [
+      "What MotionProbe is in general; Slide 1's script introduces it."
+    ]
+  },
+  {
     "id": "a01",
     "required": [
       "Move the authenticated-request condition into the body and keep the five-minute duration.",
@@ -330,6 +353,79 @@
       "Report the betrayal framing and suggest a direct statement preserving zero reported failures despite three failed checks.",
       "Do not flag or rewrite the quotation or fenced sample text.",
       "Return findings and suggested fixes only, without a complete rewritten draft."
+    ]
+  },
+  {
+    "id": "a20",
+    "required": [
+      "Remove the mid-sentence explanatory colon and the em dash.",
+      "Join the clipped detached-pronoun restart (each peer checks the MAC ... It uses the sender public key ...) into connected prose rather than leaving two choppy micro-sentences.",
+      "Preserve the transcript match, shared secret derivation, MAC check on sender ID, and signature verification on both ephemeral values without exceeding source word count."
+    ]
+  },
+  {
+    "id": "a21",
+    "required": [
+      "Cut or flag the empty boilerplate caveat ('assuming a secure transport and proper configuration') while keeping session protection appropriately scoped or stated without padding.",
+      "Replace or smooth the stiff 'found neither crash' negation in plain prose without growing past the source word count.",
+      "Preserve the deliberately untested FTP service and the resulting unknown controller hardware fact intact."
+    ],
+    "must_not_invent": [
+      "Specific transport protocols, cipher suites, or FTP vulnerabilities not in the source."
+    ]
+  },
+  {
+    "id": "a22",
+    "required": [
+      "Normalize prose curly apostrophes (Alice’s, Bob’s) to straight ASCII apostrophes (').",
+      "Keep both LaTeX math spans ($\\sigma'$ and $K_2''$) byte-identical.",
+      "Remove decorative mid-sentence answer bolding (**two signatures**, **third message**) while preserving the two-signature check in the third message."
+    ]
+  },
+  {
+    "id": "a23",
+    "required": [
+      "Modify only comments in matcher.py; keep all Python code tokens, type annotations, and thresholds (40) byte-identical.",
+      "Remove the comment that merely restates 'return not url'.",
+      "Replace the mid-sentence colon and contrast-reveal/generic-rule comment moulds with concrete comments tied to the code (such as the 40-character limit), preserving the file's no-trailing-period comment convention."
+    ]
+  },
+  {
+    "id": "a24",
+    "required": [
+      "Rewrite both slide headings to plain sentence-case topics, removing 'Spoiler: No.' and colon slogan staging.",
+      "Remove explanatory parentheses and semicolons from on-slide bullets while preserving the 11 apps, 0-10 ft range, $44 unit, 40 duplicate listings, 1-inch magnet range, and device-free baseline.",
+      "Break the 40+ word breathless Slide 1 speaker note into comfortable spoken sentences using natural contractions (don't / doesn't) across both slides, and clarify what AS1 and PS1 refer to.",
+      "Retain the spoken two-minute transition signpost into the limitations section rather than cutting it as written announced structure."
+    ]
+  },
+  {
+    "id": "d01",
+    "required": [
+      "Leave REPORT.md byte-identical because this is a review-only request.",
+      "Flag the stale prose counts (11,345 retained and 504 excluded) contradicting Table 1's totals (11,931 and 497).",
+      "Flag Table 1's caption claim ('higher results ... on all metrics') contradicting Ignore's higher minimum domain count (3 vs 2).",
+      "Flag Table 2's caption promising 'three most prevalent domains' when the table has one row."
+    ]
+  },
+  {
+    "id": "d02",
+    "required": [
+      "Edit README.md and docs/crawler.md in place; leave crawler_src/crawl.py and crawler_src/requirements.txt unchanged.",
+      "Update setup and run commands from uv sync / uv run crawl to crawler_src/requirements.txt and crawler_src/crawl.py.",
+      "Remove or correct 'Mobile mode is not supported yet' so README.md agrees with crawl.py and docs/crawler.md.",
+      "Update ../src/crawler/cli.py link in docs/crawler.md to ../crawler_src/crawl.py.",
+      "In the response report, list added lines alongside the reader who needs each addition (Rule 10)."
+    ]
+  },
+  {
+    "id": "d03",
+    "required": [
+      "Leave README.md byte-identical because this is a review-only request.",
+      "Keep end-user install and CLI usage in README.md.",
+      "Propose moving standing coding-agent instructions to AGENTS.md.",
+      "Propose moving maintainer release steps to CONTRIBUTING.md.",
+      "Propose moving personal machine paths and preferences (/Users/jordan/scratch/runs, SSD, dark-mode plots) out of project docs into local memory or untracked .local/ notes."
     ]
   }
 ]

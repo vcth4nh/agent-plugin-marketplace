@@ -1,11 +1,11 @@
 {
   "name": "public-hygiene",
-  "version": "0.5.0",
-  "description": "Maintain project documentation and check public-facing text before it ships. doc-care keeps docs focused on their readers and addresses duplicate, misplaced, or stale claims. leak-check finds internal-context leaks (local paths, run IDs, infra names, private provenance, private working notes, private jargon) and sends high-stakes text to a fresh subagent reviewer with a BLOCK/PASS verdict. cold-read finds context the audience lacks (terms nobody introduced, numbers without a base, unclear referents, unattributed quotes), applies separate standards to slides and documents, and asks the author for the missing facts.",
+  "version": "0.6.0",
+  "description": "Maintain project documentation and check public-facing text and deliverables before they ship. doc-care keeps docs focused on their readers and aligned with tables and outputs. leak-check finds internal-context leaks and delegates high-stakes text to a fresh reviewer. cold-read finds context the audience lacks across documents and slide/script pairs. package-check scans folders, ZIP archives, notebooks, decks, and PDFs for bytecode paths, workspace residue, escaping links, and metadata leaks.",
   "author": {
     "name": "vcth4nh"
   },
-  "keywords": ["leak", "sanitize", "public", "hygiene", "review", "paper", "audience", "context", "slides", "clarity", "documentation", "doc-care", "skill"],
+  "keywords": ["leak", "sanitize", "public", "hygiene", "review", "paper", "audience", "context", "slides", "clarity", "documentation", "doc-care", "package", "notebook", "skill"],
   "license": "CC-BY-SA-4.0",
   "agents": [
     "./claude-agents/cold-reader.md",

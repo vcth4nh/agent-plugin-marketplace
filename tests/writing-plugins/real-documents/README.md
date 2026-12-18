@@ -45,10 +45,12 @@ Setup files install private context such as a leak glossary without naming
 it as a public companion. A source alone defaults to its basename.
 
 Modes: `ordinary`, `comprehension`, `sequential`,
-`sequential-comprehension`, `deslop`, `academic`, and `leak`.
-Style cases explicitly edit an isolated copy. Review cases leave source and
-companion copies unchanged. The native parent performs sequential chunk
-preparation; the runner does not prepare its reading sequence for it.
+`sequential-comprehension`, `doc-care`, `package`, `deslop`, `academic`,
+`spoken`, and `leak`.
+Style cases (`deslop`, `academic`, `spoken`) explicitly edit an isolated
+copy. Review cases leave source and companion copies unchanged. The native
+parent performs sequential chunk preparation; the runner does not prepare
+its reading sequence for it.
 
 ```sh
 python3 tests/writing-plugins/real-documents/run_native.py \
@@ -87,6 +89,12 @@ sandboxing, so the recorded pilot explicitly used
 checks. It did not establish filesystem isolation. Codex's exported logs
 did not expose child handoffs or reads; only Claude traces support the
 child-access findings in this report.
+
+Antigravity is selected with `--backend agy`. Each isolated run stages the
+tested plugin snapshot in a separate `--add-dir` workspace (leaving `work/`
+free of extra files), invokes `/<skill>` via `agy --no-server -p`, and
+records parent and child subagent models plus `invoke_subagent` handoffs from
+`transcript_full.jsonl` when present.
 
 An exit code or completed response is not a quality result. Inspect the
 actual rewrite and report, including preservation, supported questions,

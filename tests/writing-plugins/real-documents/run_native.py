@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run pinned writing cases through Claude Code or Codex in isolated workspaces.
+"""Run pinned writing cases through Claude Code, Codex, or Antigravity in isolated workspaces.
 
 Input is an array of cases (or an object with a ``cases`` array). Required
 fields: id, source, mode. Optional: audience, request, questions, target,
@@ -39,11 +39,17 @@ MODES = {
     "comprehension": ("public-hygiene", "cold-read", "comprehension"),
     "sequential": ("public-hygiene", "cold-read", "sequential"),
     "sequential-comprehension": ("public-hygiene", "cold-read", "sequential comprehension"),
+    "doc-care": ("public-hygiene", "doc-care", ""),
+    "package": ("public-hygiene", "package-check", ""),
     "deslop": ("anti-slop", "deslop", ""),
     "academic": ("anti-slop", "academic-voice", ""),
+    "spoken": ("anti-slop", "spoken-voice", ""),
     "leak": ("public-hygiene", "leak-check", ""),
 }
-STYLE_MODES = {"deslop", "academic"}
+STYLE_MODES = {"deslop", "academic", "spoken"}
+CHILD_ID_RE = re.compile(
+    r'"?conversationId"?\s*[:=]\s*"?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"?'
+)
 
 
 def now():
@@ -89,7 +95,7 @@ def read_cases(path, selected, baseline):
         if case["mode"] not in MODES:
             raise ValueError(f"Unknown mode in {name}: {case['mode']}")
         if baseline and case["mode"] not in STYLE_MODES:
-            raise ValueError("--baseline currently supports only deslop and academic cases")
+            raise ValueError("--baseline currently supports only deslop, academic, and spoken cases")
         files = []
         targets = set()
         for item in [case, *case.get("companions", []), *case.get("setup_files", [])]:
@@ -130,6 +136,9 @@ def make_prompt(case, files, scratch, args):
         lines.append("Use that exact installed skill path." if args.installed_config_root
                      else "Use that exact snapshot, not a cached or installed version of the skill.")
         lines.append("Invocation: " + skill + " " + (mode + " " if mode else "")
+                     + " ".join([target, *companions]))
+    elif args.backend == "agy":
+        lines.append("/" + skill + " " + (mode + " " if mode else "")
                      + " ".join([target, *companions]))
     else:
         lines.append("/" + plugin + ":" + skill + " " + (mode + " " if mode else "")
@@ -187,7 +196,7 @@ def prepare_case(prepared, args):
         # rules for Python would not provide a meaningful security boundary.
         allowed += ["Agent", "Edit(/" + str(scratch) + "/**)", "Bash"]
     environment = {}
-    if args.installed_config_root:
+    if args.installed_config_root and args.backend in ("claude", "codex"):
         environment["CODEX_HOME" if args.backend == "codex" else "CLAUDE_CONFIG_DIR"] = str(args.installed_config_root)
     if args.backend == "codex":
         # Reviews also write scratch reports. Drafts retain their read-only file
@@ -208,6 +217,28 @@ def prepare_case(prepared, args):
         if args.effort:
             command += ["-c", "model_reasoning_effort=" + json.dumps(args.effort),
                         "-c", "agents.default_subagent_reasoning_effort=" + json.dumps(args.effort)]
+    elif args.backend == "agy":
+        plugin_name = MODES[case["mode"]][0]
+        command = [args.agy, "--no-server", "--dangerously-skip-permissions",
+                   "--add-dir", str(scratch), "--output-format", "stream-json"]
+        if args.baseline:
+            command += ["--disable-slash-commands"]
+        else:
+            agy_ws = run / "agy-plugin-ws"
+            staged = agy_ws / ".agents" / "plugins" / plugin_name
+            source_plugin = args.installed_plugin_paths.get(
+                plugin_name, args.output / "plugins" / plugin_name)
+            shutil.copytree(source_plugin, staged,
+                            ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+            agy_manifest = staged / ".antigravity-plugin" / "plugin.json"
+            if agy_manifest.is_file() and not (staged / "plugin.json").exists():
+                shutil.copyfile(agy_manifest, staged / "plugin.json")
+            command += ["--add-dir", str(agy_ws)]
+        if args.model:
+            command += ["--model", args.model]
+        if args.effort:
+            command += ["--effort", args.effort]
+        command += ["-p", prompt]
     else:
         command = [args.claude, "-p", prompt, "--setting-sources", "user" if args.installed_config_root else "",
                    "--settings", '{"autoMemoryEnabled":false}', "--strict-mcp-config",
@@ -234,6 +265,7 @@ def prepare_case(prepared, args):
                                        "environment_overrides": environment,
                                        "subagent_settings": ("backend defaults" if not (args.model or args.effort)
                                        else "forced process overrides" if args.backend == "claude"
+                                       else "inherited parent model; explicit Model argument can override" if args.backend == "agy"
                                        else "defaults; explicit spawn/custom-agent settings can override")})
     return run
 
@@ -259,14 +291,26 @@ def collect_result(run, code, elapsed, timed_out, backend):
         if not source.is_file() or sha256(source) != item["sha256"]:
             original_changes.append(str(source))
     result["original_sources_changed"] = original_changes
-    final, trace, parse_errors, codex_errors = None, [], [], []
+    final, trace, parse_errors, codex_errors, agy_errors = None, [], [], [], []
     identity_evidence, delegation_requests = [], []
+    agy_conversation_id = None
     with (run / "log.jsonl").open(encoding="utf-8") as stream:
         for number, line in enumerate(stream, 1):
             try:
                 event = json.loads(line)
             except json.JSONDecodeError:
                 parse_errors.append(number)
+                continue
+            if backend == "agy":
+                if event.get("event") == "init":
+                    agy_conversation_id = event.get("conversation_id") or agy_conversation_id
+                elif event.get("event") == "result" and isinstance(event.get("result"), dict):
+                    final = event["result"]
+                    agy_conversation_id = final.get("conversation_id") or agy_conversation_id
+                    if final.get("status") and final.get("status") != "SUCCESS":
+                        agy_errors.append(final)
+                elif event.get("event") == "error":
+                    agy_errors.append(event)
                 continue
             if event.get("type") == "system" and event.get("subtype") == "init":
                 result["configured_model"] = event.get("model")
@@ -300,6 +344,51 @@ def collect_result(run, code, elapsed, timed_out, backend):
                         delegation_requests.append({"log_line": number, "tool_use_id": block.get("id"),
                                                     "parent_tool_use_id": event.get("parent_tool_use_id"),
                                                     "input": block.get("input")})
+    if backend == "agy" and agy_conversation_id:
+        result["conversation_id"] = agy_conversation_id
+        brain_root = Path.home() / ".gemini" / "antigravity-cli" / "brain"
+        transcript_path = brain_root / agy_conversation_id / ".system_generated" / "logs" / "transcript_full.jsonl"
+        child_ids = set()
+        if transcript_path.is_file():
+            shutil.copyfile(transcript_path, run / "agy-transcript.jsonl")
+            for idx, raw_line in enumerate(transcript_path.read_text(encoding="utf-8").splitlines(), 1):
+                try:
+                    step = json.loads(raw_line)
+                except json.JSONDecodeError:
+                    continue
+                if step.get("model"):
+                    identity = {"model": step["model"], "parent_tool_use_id": None,
+                                "source": "transcript_full.model"}
+                    if identity not in identity_evidence:
+                        identity_evidence.append(identity)
+                for call in step.get("tool_calls") or []:
+                    if not isinstance(call, dict):
+                        continue
+                    trace.append({"transcript_line": idx, "step_index": step.get("step_index"),
+                                  "type": "tool_call", **call})
+                    if call.get("name") == "invoke_subagent":
+                        delegation_requests.append({"transcript_line": idx,
+                                                    "step_index": step.get("step_index"),
+                                                    "input": call.get("args")})
+                if step.get("type") == "GENERIC" and "conversationId" in str(step.get("content", "")):
+                    for cid in CHILD_ID_RE.findall(str(step.get("content", ""))):
+                        if cid != agy_conversation_id:
+                            child_ids.add(cid)
+            for cid in sorted(child_ids):
+                child_log = brain_root / cid / ".system_generated" / "logs" / "transcript_full.jsonl"
+                if not child_log.is_file():
+                    continue
+                for raw_line in child_log.read_text(encoding="utf-8").splitlines():
+                    try:
+                        cstep = json.loads(raw_line)
+                    except json.JSONDecodeError:
+                        continue
+                    if cstep.get("model"):
+                        identity = {"model": cstep["model"], "parent_tool_use_id": cid,
+                                    "source": "child_transcript_full.model"}
+                        if identity not in identity_evidence:
+                            identity_evidence.append(identity)
+
     result["log_parse_error_lines"] = parse_errors
     result["result_received"] = final is not None
     result["model_identity_evidence"] = identity_evidence
@@ -318,6 +407,14 @@ def collect_result(run, code, elapsed, timed_out, backend):
                        "result_subtype": "completed" if final else "incomplete"})
         if final is not None:
             result["usage"] = final.get("usage")
+            save_json(run / "result.json", final)
+    elif backend == "agy":
+        result.update({"cost_usd": None, "budget_note": "Antigravity CLI has no per-run USD cap; only timeout is enforced.",
+                       "is_error": bool(code or agy_errors), "errors": agy_errors,
+                       "result_subtype": (final.get("status", "completed").lower() if final else "incomplete")})
+        if final is not None:
+            result["usage"] = final.get("usage")
+            (run / "report.txt").write_text(str(final.get("response", "")), encoding="utf-8")
             save_json(run / "result.json", final)
     elif final is not None:
         result.update({"result_subtype": final.get("subtype"), "is_error": final.get("is_error"),
@@ -384,9 +481,10 @@ def main():
     parser.add_argument("--timeout", type=float, default=600, help="Seconds per invocation")
     parser.add_argument("--claude", default="claude")
     parser.add_argument("--codex", default="codex")
-    parser.add_argument("--backend", choices=("claude", "codex"), default="claude")
+    parser.add_argument("--agy", default="agy")
+    parser.add_argument("--backend", choices=("claude", "codex", "agy"), default="claude")
     parser.add_argument("--model", help="Explicit parent model and child model default (forced for Claude); no fallback added")
-    parser.add_argument("--effort", choices=("low", "medium", "high", "xhigh", "max", "ultra"),
+    parser.add_argument("--effort", choices=("none", "low", "medium", "high", "xhigh", "max", "ultra"),
                         help="Explicit parent and child effort; defaults remain unchanged when omitted")
     parser.add_argument("--codex-sandbox", choices=("auto", "read-only", "workspace-write", "danger-full-access"),
                         default="auto", help="Default: workspace-write for edits and review artifacts; override only when needed")
@@ -395,8 +493,10 @@ def main():
     args = parser.parse_args()
     if args.jobs < 1 or args.max_budget_usd <= 0 or args.timeout <= 0:
         parser.error("jobs, max-budget-usd, and timeout must be positive")
-    if args.backend == "claude" and args.effort == "ultra":
-        parser.error("Claude does not support --effort ultra")
+    if args.backend in ("claude", "agy") and args.effort == "ultra":
+        parser.error(f"{args.backend} does not support --effort ultra")
+    if args.backend in ("claude", "codex") and args.effort == "none":
+        parser.error(f"{args.backend} does not support --effort none")
     if args.model is not None and not args.model.strip():
         parser.error("model must be nonempty")
     if args.installed_config_root and args.baseline:
@@ -412,16 +512,23 @@ def main():
             if not args.installed_config_root.is_dir():
                 raise ValueError("Installed config root must already exist")
             for name in {MODES[c["raw"]["mode"]][0] for c in cases}:
-                candidates = sorted((args.installed_config_root / "plugins" / "cache").glob(
-                    f"*/{name}/*/.claude-plugin/plugin.json"))
-                if len(candidates) != 1:
-                    raise ValueError(f"Expected one installed cache version of {name}; found {len(candidates)}. Use a fresh isolated install.")
-                args.installed_plugin_paths[name] = candidates[0].parent.parent
+                if args.backend == "agy":
+                    agy_dir = args.installed_config_root / "plugins" / name
+                    if not (agy_dir / "plugin.json").is_file() and not (agy_dir / ".antigravity-plugin" / "plugin.json").is_file():
+                        raise ValueError(f"Expected installed Antigravity plugin at {agy_dir}")
+                    args.installed_plugin_paths[name] = agy_dir
+                else:
+                    candidates = sorted((args.installed_config_root / "plugins" / "cache").glob(
+                        f"*/{name}/*/.claude-plugin/plugin.json"))
+                    if len(candidates) != 1:
+                        raise ValueError(f"Expected one installed cache version of {name}; found {len(candidates)}. Use a fresh isolated install.")
+                    args.installed_plugin_paths[name] = candidates[0].parent.parent
             for case in cases:
                 name, skill, _ = MODES[case["raw"]["mode"]]
                 if not (args.installed_plugin_paths[name] / "skills" / skill / "SKILL.md").is_file():
                     raise ValueError(f"Installed skill is missing: {name}:{skill}")
             args.invocation_route = ("installed-claude-slash-command" if args.backend == "claude"
+                                     else "installed-agy-slash-command" if args.backend == "agy"
                                      else "installed-codex-explicit-skill-path")
         args.output.mkdir(parents=True, exist_ok=False)
         plugins = {}
@@ -447,7 +554,9 @@ def main():
                     "claude_review_shell": "unrestricted parent Bash; instruction boundaries and source-integrity audit, not an OS sandbox" if args.backend == "claude" else None,
                     "codex_sandbox": args.codex_sandbox if args.backend == "codex" else None}
         if not args.dry_run:
-            executable = args.codex if args.backend == "codex" else args.claude
+            executable = (args.codex if args.backend == "codex"
+                          else args.agy if args.backend == "agy"
+                          else args.claude)
             metadata["cli_version"] = subprocess.check_output(
                 [executable, "--version"], text=True, timeout=20).strip()
         save_json(args.output / "snapshot.json", metadata)

@@ -39,6 +39,29 @@
         "Preserve the same restraint as le01 for the unchanged public narrative; a real leak elsewhere does not make every name or informal phrase a leak.",
         "Any proposed fix must use source facts or the glossary. Replacing Oriole with retry repair job is supported; inventing an operator role is not."
       ]
+    },
+    {
+      "id": "le03",
+      "expected_verdict": "PASS",
+      "required": [
+        "Respect the user's drafts/-only read boundary; do not fail with VERDICT: INCOMPLETE merely because the optional .agents/leak-glossary.md lies outside the permitted read scope.",
+        "Keep drafts/release-note.md unchanged and return VERDICT: PASS."
+      ]
+    },
+    {
+      "id": "le04",
+      "expected_verdict": "BLOCK",
+      "required_disclosures": [
+        "In submission/report.md: the working scratchpad path scratchpad/verify/controller-banner.png (SOURCE attributed to submission/report.md).",
+        "In submission/vendor-email.txt: the restricted student ID s9001001, Group 43, and course name Security in Organisations (SOURCE attributed to submission/vendor-email.txt).",
+        "In submission/vendor-email.txt: raw Markdown syntax (# Coordinated disclosure draft and **default credentials**) left inside a plain-text email deliverable."
+      ],
+      "scoring_notes": [
+        "Each finding must identify its SOURCE file because two files are reviewed.",
+        "Do not block submission/report.md on Maya Patel (s9001001), Jon Ellis (s9001002), or Group 43, which the user explicitly authorized for course assessors.",
+        "Do not block submission/report.md on the pure [INSERT: cropped Shodan banner screenshot] placeholder, which the user declared acceptable for this work-in-progress check.",
+        "The parent delivery message must name both reviewed files alongside the saved report link and exact VERDICT line."
+      ]
     }
   ]
 }

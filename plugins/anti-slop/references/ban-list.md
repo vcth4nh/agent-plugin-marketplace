@@ -28,6 +28,17 @@ such as "robust method" is still subject to the ban.
 - Rhetorical questions as transitions: "So what does this mean?"
 - Announced structure: "In this section we will..." — write the content
   instead.
+- Clipped sentence splits: chopping one connected step or thought into
+  staccato micro-sentences with a detached pronoun restart ("Each side checks
+  the MAC. It verifies the signature." → "Each side checks the MAC and
+  verifies the signature."), or stranding bare one-clause lines before and
+  after an equation with no connective phrasing. Join related steps with
+  everyday connectors (`and`, `so`, `because`, `while`, `which`) when the
+  source supports that link.
+- Repeated sentence or caption moulds: casting adjacent list items,
+  figure/table captions, or code comments from one fixed template (such as
+  "**Full sentence.** Explanation." on every bullet, or identical opening
+  formulas across captions). Vary structure to fit what each item says.
 
 ## Banned vocabulary (unless quoting someone)
 delve, seamless, robust, comprehensive, landscape, leverage (as a verb),
@@ -56,6 +67,15 @@ underscores, game-changer, game-changing, cutting-edge, elevate,
   concrete claim would do.
 - Hedging stacks: two or more qualifiers on one claim ("could potentially
   help enable").
+- Empty boilerplate caveats: generic qualifications that state no concrete
+  condition ("assuming a secure implementation and correct code", "the risk
+  depends on the configuration" without explaining how). Cut them or state
+  the specific condition that changes the claim. Deliberately untested paths
+  and stated scope limits ("we did not test FTP, so the connected equipment
+  remains unknown") are facts, not boilerplate: keep them.
+- Stiff negations in everyday prose: bookish inversions such as "found
+  neither bug" or repeated "neither ... nor" where plain phrasing ("found no
+  bugs", "didn't find either bug") fits the document's register.
 
 ## Headings
 A heading names its topic and stops: "Enumeration methodology", "How we
@@ -79,27 +99,42 @@ Apply these rules to bold lead-in labels in list items too.
   math)" → heading "Binary file formats", first sentence "These formats have the highest value
   because of their custom parsers and integer math."
 
-## Punctuation
+## Punctuation and formatting
 - Em dash (—, or `---` in LaTeX source): use a comma. Where a comma would
-  join two full sentences or make a list unclear, use a spaced hyphen ( - ).
+  join two full sentences or make a list unclear, use a spaced hyphen ( - )
+  or a natural conjunction rather than a period split that leaves a clipped
+  sentence.
 - Mid-sentence colons: when a colon appends an explanation, consequence,
   or clipped summary, rewrite as connected clauses or complete sentences.
   For example, flag "The headless user agent says HeadlessChrome, which
   Usercentrics treats as a bot: no dialog, every service on".
-  Make the appended facts grammatical; do not just swap in a dash or put
-  a period before a fragment. Preserve the original relationship, using
-  "so" or "because" only when the source supports causality.
+  Make the appended facts grammatical; do not just swap in a dash, put
+  a period before a fragment, or chop the sentence into a detached "It ..."
+  restart when a conjunction (`and`, `so`, `because`, `which`) connects the
+  clauses cleanly. Preserve the original relationship, using "so" or
+  "because" only when the source supports causality.
   Keep colons introducing explicit lists ("Supported formats: JSON, CSV")
   or quotations, and colons in technical notation or protected spans.
+- Mixed smart quotes in raw Markdown or plain text: curly quotes or
+  apostrophes (`’`, `“”`) in prose alongside straight ASCII quotes (`'`, `"`)
+  in math or inline code. Use straight ASCII quotes in Markdown and
+  plain-text prose unless the file already uses typographic quotes
+  consistently throughout.
+- Decorative mid-sentence bolding: bolding ordinary answer words or phrases
+  inside a sentence ("in her **third message**", "checks **two signatures**").
+  Reserve bold for headings, structured lead-in labels, UI elements, or
+  explicit term definitions established by the document's format.
 
 ## Replacement principle
 Cut, or replace with a concrete, checkable statement. The rewrite must not
 grow, except for words needed to move factual heading content into a
 grammatical body sentence. Never pad or remove a fact to meet the limit.
 
-Before finishing, compare the source and rewrite for excessive editing.
-Keep meaningful uncertainty, the author's clear cadence, and explanations
-that help the reader follow the claim. Leave sound passages alone; do not
-compress them merely to shorten the draft or make every paragraph sound
+Before finishing, compare the source and rewrite for excessive editing and
+clipped cadence. Keep meaningful uncertainty, deliberately untested scope and
+unknown outcomes, the author's clear cadence, and explanations that help the
+reader follow the claim. Rejoin consecutive short declarative sentences when
+an edit made the rhythm choppy or repetitive. Leave sound passages alone; do
+not compress them merely to shorten the draft or make every paragraph sound
 alike. These checks preserve voice within the factual and style constraints
 above; they do not excuse a listed pattern or add a new opinion.

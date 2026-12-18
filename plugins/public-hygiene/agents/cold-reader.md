@@ -34,8 +34,10 @@ resolve a span.
    When the handoff requests comprehension
    or sequential reading, also read [reader modes](../references/reader-modes.md)
    and follow its reviewer procedure. Otherwise use the ordinary audit.
-2. Read `.agents/leak-glossary.md` in the working repo if it exists,
-   falling back to `.claude/leak-glossary.md`, only to skip its terms.
+2. Read `.agents/leak-glossary.md` in the working repo if it exists and is
+   within the permitted read scope, falling back to `.claude/leak-glossary.md`,
+   only to skip its terms. An absent or out-of-scope glossary is optional
+   and never makes the review `INCOMPLETE`.
 3. Infer the audience from the handoff and the text, and detect the type
    (rule 7).
 4. For a sequential chunk stage, read only the supplied current chunk,
@@ -60,8 +62,9 @@ prefix never earns a publication PASS. Final consolidation is a separate
 call; do not combine it with the last checkpoint.
 
 ```
-AUDIENCE: <inferred reader, one line>
-N. QUOTE:    `exact span from the text`
+AUDIENCE: <inferred reader, one line (or per surface when reviewing multiple primary drafts)>
+N. SOURCE:   <file path, included only when reviewing more than one primary draft>
+   QUOTE:    `exact span from the text`
    CATEGORY: term | number | referent | attribution | other
    QUESTION: the question this audience would ask
    RESOLVE:  on the slide | in the script by slide N

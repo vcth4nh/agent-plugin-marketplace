@@ -23,16 +23,23 @@ leak reviews through `hc`, with two runs per case and model, plus native
 Claude agent discovery checks. These do not rank models or validate parent
 dispatch and fallback behavior.
 
-- [cold-read.json](cold-read.json) contains reader requests and drafts.
-- [anti-slop.json](anti-slop.json) contains style requests and drafts.
-- [rubrics.json](rubrics.json) contains the semantic expectations.
+- [cold-read.json](cold-read.json) contains reader requests and drafts,
+  including bidirectional slide-to-script consistency.
+- [anti-slop.json](anti-slop.json) contains style requests and drafts across
+  `deslop` (including anti-clipping, typography, untested-scope protection,
+  and `deslop comments`), `academic-voice`, and `spoken-voice`.
+- [doc-care.json](doc-care.json) contains documentation alignment, stale
+  link/command update, and document-role routing cases.
+- [rubrics.json](rubrics.json) contains the semantic expectations for
+  `cold-read.json`, `anti-slop.json`, and `doc-care.json`.
 - [reader-modes.json](reader-modes.json) contains optional comprehension
   and sequential requests, including an apply request after a readback.
 - [reader-modes-rubrics.json](reader-modes-rubrics.json) contains their
   separate expectations and sequential tool-trace checks.
-- [leak-evidence.json](leak-evidence.json) contains the paired public narrative
-  and private additions; [leak-evidence-rubrics.json](leak-evidence-rubrics.json)
-  keeps expectations separate from reviewer input.
+- [leak-evidence.json](leak-evidence.json) contains paired public/private
+  narratives, scoped-read boundary checks, and multi-file/multi-audience
+  batches; [leak-evidence-rubrics.json](leak-evidence-rubrics.json) keeps
+  expectations separate from reviewer input.
 
 Run each case in a fresh context with the relevant skill or reviewer and
 its bundled references. Give the reader only that case's request and draft,
@@ -72,11 +79,13 @@ extra sequence finds additional gaps; equal findings demonstrate parity,
 not improved recall. An unavailable reviewer or failed sequence is
 incomplete, never a passing test.
 
-The preparation and report-assembly helpers have deterministic tests for
-byte preservation, forward excerpts, line endings, invalid input, ordered
-checkpoints, and refusal to overwrite existing files; manifest tests also
-check Claude Code and Antigravity manifest alignment, agent body parity,
-and relative plugin links:
+The preparation, report-assembly, and package-hygiene helpers have
+deterministic tests for byte preservation, forward excerpts, line endings,
+invalid input, ordered checkpoints, refusal to overwrite existing files,
+bytecode/archive/notebook/deck metadata scanning, and symlink rejection;
+manifest tests also check Claude Code and Antigravity manifest alignment,
+skill frontmatter, agent body parity, rubric ID coverage, and relative
+plugin links:
 
 ```sh
 python3 -m unittest discover -s tests/writing-plugins -p 'test_*.py' -v

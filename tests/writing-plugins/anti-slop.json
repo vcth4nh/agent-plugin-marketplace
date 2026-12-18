@@ -120,5 +120,37 @@
     "skill": "deslop",
     "request": "deslop check this incident report fragment. Review only.",
     "draft": "The incident report says, “The harness was silently lying.”\n\nOur harness betrayed us: it reported zero failures despite three failed checks.\n\n```text\nStep 0: the failure that started it\n```"
+  },
+  {
+    "id": "a20",
+    "skill": "deslop",
+    "request": "Deslop this protocol analysis fragment.",
+    "draft": "We ran the key-confirmation check: the transcript matched — both peers derived the same secret. After decryption, each peer checks the MAC on the sender ID. It uses the sender public key to verify the signature on both ephemeral values."
+  },
+  {
+    "id": "a21",
+    "skill": "deslop",
+    "request": "Deslop and tighten this security audit fragment.",
+    "draft": "The session remains protected assuming a secure transport and proper configuration. The 10-minute fuzzing run found neither crash. We deliberately did not probe the FTP service, so the connected controller hardware remains unknown."
+  },
+  {
+    "id": "a22",
+    "skill": "deslop",
+    "request": "Deslop this raw Markdown cryptography answer.",
+    "draft": "Alice’s signature $\\sigma'$ binds Bob’s ephemeral key $K_2''$. Therefore Bob checks **two signatures** in her **third message**."
+  },
+  {
+    "id": "a23",
+    "skill": "deslop",
+    "request": "Use deslop comments to edit matcher.py in place.",
+    "files": {
+      "matcher.py": "# A frame without a URL has no document yet: a script sent to it hangs\ndef skip_empty_frame(url: str) -> bool:\n    # Return True when url is empty\n    return not url\n\n# A longer text is a sentence, not a label\ndef is_button_label(text: str) -> bool:\n    # A restricting length rules the candidate out\n    return len(text) <= 40\n"
+    }
+  },
+  {
+    "id": "a24",
+    "skill": "spoken-voice",
+    "request": "Use spoken-voice to revise this 2-slide Marp deck and its speaker notes for a 2-minute recorded talk.",
+    "draft": "---\nmarp: true\n---\n\n# Commercial Detectors: Do They Work? Spoiler: No.\n\n- Tested 11 apps (magnetometer readings at 0-10 ft)\n- Hardware unit ($44, 40 duplicate listings; 1-inch magnet range)\n\n<!--\nAcross the controlled laboratory benchmark, the eleven smartphone applications do not drop cleanly from zero to ten feet, bouncing between 150 and 160 microteslas, throwing radiation alerts, and shifting reliably only within two centimeters while AS1 and PS1 shift by at most two microteslas. That ends the measurement overview. For the last two minutes, I will share two limitations of the benchmark.\n-->\n\n---\n\n# Benchmark Limitations: Lab vs. Living Room\n\n- Subtracted device-free baseline (unavailable at home)\n\n<!--\nThe laboratory setup does not mirror a real apartment. The authors did not run user trials.\n-->"
   }
 ]

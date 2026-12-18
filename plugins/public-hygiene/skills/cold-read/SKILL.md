@@ -42,9 +42,10 @@ reader's experience in order.
    (a paragraph or less, not a whole document), gets an inline pass unless an optional
    mode was requested. For the inline pass, skip the terms in
    `.agents/leak-glossary.md` (falling back to `.claude/leak-glossary.md`)
-   if it exists, apply the rules as the reader they describe, and report
-   in the format below. Without a glossary, audit normally and make no
-   offer to create one.
+   if it exists and lies within any user-restricted read scope, apply the
+   rules as the reader they describe, and report in the format below. Without
+   a glossary (or when user scope restrictions exclude it), audit normally
+   and make no offer to create one.
    If a fresh reviewer cannot run, report the independent check as
    incomplete instead of issuing a PASS or silently substituting an inline
    review.
@@ -87,15 +88,18 @@ reader's experience in order.
 ## Report format
 
 ```
-AUDIENCE: <inferred reader, one line>
-N. QUOTE:    `exact span from the text`
+AUDIENCE: <inferred reader, one line (or per surface when auditing multiple audiences)>
+N. SOURCE:   <file path, included when auditing more than one primary draft>
+   QUOTE:    `exact span from the text`
    CATEGORY: term | number | referent | attribution | other
    QUESTION: the question this audience would ask
    RESOLVE:  on the slide | in the script by slide N
 ```
 
-`RESOLVE` appears only for the slide type. The inline pass ends with
-`N context gaps` (`1 context gap` for one) or `No context gaps found.`,
+Include `SOURCE:` when auditing multiple primary drafts (such as a report
+plus separate external emails); omit `SOURCE:` for a single draft (even with
+companions). `RESOLVE` appears only for the slide type. The inline pass ends
+with `N context gaps` (`1 context gap` for one) or `No context gaps found.`,
 with nothing else in the report.
 
 ## Modes

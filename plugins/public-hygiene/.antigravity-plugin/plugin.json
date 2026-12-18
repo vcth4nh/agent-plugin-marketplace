@@ -2,17 +2,17 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "public-hygiene",
   "displayName": "Public Hygiene",
-  "version": "0.5.0",
-  "description": "Maintain project documentation and check public-facing text before it ships: doc-care keeps docs focused, leak-check audits internal-context leaks, and cold-read finds missing audience context.",
+  "version": "0.6.0",
+  "description": "Maintain project documentation and check public-facing text and deliverables before they ship: doc-care keeps docs focused, leak-check audits internal-context leaks, cold-read finds missing audience context, and package-check scans folders, archives, and notebooks for non-prose leaks.",
   "author": {
     "name": "vcth4nh"
   },
   "repository": "https://github.com/vcth4nh/agent-plugin-marketplace",
   "license": "CC-BY-SA-4.0",
-  "keywords": ["leak", "sanitize", "public", "hygiene", "review", "paper", "audience", "context", "slides", "clarity", "documentation", "doc-care", "skill"],
+  "keywords": ["leak", "sanitize", "public", "hygiene", "review", "paper", "audience", "context", "slides", "clarity", "documentation", "doc-care", "package", "notebook", "skill"],
   "suggestedPrompts": [
     "Cold read README.md",
     "Leak check this release note before publishing",
-    "Review project docs with doc-care"
+    "Run package-check on submission.zip"
   ]
 }

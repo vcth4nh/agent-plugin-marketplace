@@ -21,7 +21,9 @@
    - Slide type: the slides up to and including slide N, and the script up
      to and including slide N. An external script maps to slides by its
      per-slide markers (a heading or label per slide). A script without
-     markers counts as a whole for every slide.
+     markers counts as a whole for every slide. When a script is supplied,
+     its spoken spans at slide N are audience-facing text too and must
+     resolve through the slides and script up to and including slide N.
    - Never reachable: anything the audience cannot see, such as private
      notes, chat history, trackers, the leak glossary, or the author's
      explanations. A file that sits in the repo but that the draft neither
@@ -85,11 +87,17 @@
      `RESOLVE: on the slide`, even when the script explains it, because
      the audience reads the slide before or while the speaker talks. Give
      `RESOLVE: on the slide` to each span that adds to that wrong meaning.
-     An information gap (the slide lacks a fact) is a finding only when
-     the script up to that slide does not supply the fact; it gets
-     `RESOLVE: in the script by slide N`. The check never asks a slide to
-     carry what the script can carry. When the deck has no script, still
-     give each information gap `RESOLVE: in the script by slide N`.
+     An information gap (the slide lacks a fact, or a spoken callback at
+     slide N refers to a mechanism or term not yet introduced by slide N) is
+     a finding only when the slides and script up to that slide do not supply
+     the fact; it gets `RESOLVE: in the script by slide N`. When a slide and
+     its same-slide script contradict each other, or the script skips a
+     numbered slide card while discussing an off-slide claim that the viewer
+     cannot connect to the slide, flag the conflicting span (`other` or
+     `number`) with the surface where the author should resolve it. The check
+     never asks a slide to carry what the script can carry. When the deck has
+     no script, still give each information gap
+     `RESOLVE: in the script by slide N`.
 
 6. **Boundary with `leak-check`.** Terms listed in the repo leak glossary
    (internal column or never-public list) belong to `leak-check`; skip

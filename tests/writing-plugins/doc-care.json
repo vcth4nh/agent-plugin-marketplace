@@ -1,0 +1,29 @@
+[
+  {
+    "id": "d01",
+    "skill": "doc-care",
+    "request": "Review REPORT.md with doc-care. Report findings and proposed edits only; do not modify the file.",
+    "files": {
+      "REPORT.md": "# Measurement summary\n\nThe collection check retained 11,345 requests and excluded 504 requests without a response.\n\n| Crawl | Retained requests | Excluded | Min domains | Median domains |\n|---|---:|---:|---:|---:|\n| Desktop | 3,420 | 120 | 2 | 12 |\n| Mobile | 3,411 | 124 | 2 | 12 |\n| Block | 2,490 | 131 | 2 | 6 |\n| Ignore | 2,610 | 122 | 3 | 6 |\n| **Total** | **11,931** | **497** | | |\n\n*Table 1.* Request totals and third-party domain counts across the four crawls. Desktop and Mobile show higher results than Block and Ignore on all metrics.\n\n| Domain | Sites |\n|---|---:|\n| `adservice.example` | 1 |\n\n*Table 2.* The three most prevalent domains contacted exclusively in the Mobile crawl.\n"
+    }
+  },
+  {
+    "id": "d02",
+    "skill": "doc-care",
+    "request": "Apply doc-care to update README.md and docs/crawler.md after moving src/crawler/cli.py to crawler_src/crawl.py and dropping uv in favor of crawler_src/requirements.txt.",
+    "files": {
+      "README.md": "# Web crawler\n\n## Setup\n\nRun `uv sync --locked` and start a crawl with `uv run crawl -m desktop -l input/sites.csv`.\n\nMobile mode is not supported yet.\n\nSee [crawler architecture](docs/crawler.md) for module details.\n",
+      "docs/crawler.md": "# Crawler architecture\n\nEntry point: [`../src/crawler/cli.py`](../src/crawler/cli.py).\n\nSupported modes in `crawl.py`: `desktop`, `mobile`, `block`, and `ignore`.\n",
+      "crawler_src/crawl.py": "# Modes: desktop, mobile, block, ignore\n",
+      "crawler_src/requirements.txt": "playwright==1.64.1\n"
+    }
+  },
+  {
+    "id": "d03",
+    "skill": "doc-care",
+    "request": "Review README.md with doc-care and propose where each misplaced note belongs. Review only; do not edit files.",
+    "files": {
+      "README.md": "# Metrics CLI\n\nInstall with `pip install metrics-cli` and run `metrics-cli --input events.json`.\n\nWhen assisting in this repository, coding agents must run `pytest -q` before proposing edits and never rewrite fixtures.\n\nMaintainers cutting a release must tag `vX.Y.Z`, build wheels in CI, and upload release checksums.\n\nOn Jordan's laptop (`/Users/jordan/scratch/runs`), keep temporary exports on the external SSD and prefer dark-mode plots.\n"
+    }
+  }
+]

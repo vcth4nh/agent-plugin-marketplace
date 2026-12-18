@@ -3,9 +3,9 @@
 This file is a private, local style reference. Do not republish borrowed
 excerpts, and keep the file out of any published archive.
 
-The academic-voice skill matches the RHYTHM, sentence-length variation, and
-concreteness of these samples (their register, not the writer's identity).
-It never copies distinctive phrases.
+The `deslop` and `academic-voice` skills match the RHYTHM, sentence-length
+variation, and concreteness of these samples (their register, not the writer's
+identity). They never copy distinctive phrases.
 
 ## Engineering prose (docs, READMEs, commit bodies)
 <!-- Paste 2-3 body paragraphs of engineering prose you admire. Skip intros

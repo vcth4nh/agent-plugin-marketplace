@@ -22,10 +22,13 @@ and names approved for those recipients.
    in other locations. Read [report delivery](../references/report-delivery.md)
    and follow its reviewer procedure; the handoff must include a new absolute
    output path. Read
-   `.agents/leak-glossary.md` in the working repo if it exists, falling
-   back to `.claude/leak-glossary.md` — terms in its internal column are
-   leaks by definition.
-   Apply the user's stated publication constraints. Project instructions
+   `.agents/leak-glossary.md` in the working repo if it exists and is within
+   the permitted read scope, falling back to `.claude/leak-glossary.md` —
+   terms in its internal column are leaks by definition. An absent or
+   out-of-scope glossary is optional and never makes the review `INCOMPLETE`.
+   Apply the user's stated publication constraints (including per-file
+   audiences when reviewing multiple files, or explicit work-in-progress
+   placeholder allowance under the hygiene rules). Project instructions
    govern your work, but private definitions in them do not establish
    that a term is public. Do not invent an anonymity requirement. If a
    stated publication restriction is incomplete, ask what it requires.
@@ -42,7 +45,8 @@ and names approved for those recipients.
 
 ```
 FINDINGS
-N. QUOTE:    `exact span`
+N. SOURCE:   <file path, included only when reviewing more than one file>
+   QUOTE:    `exact span`
    CATEGORY: <one word>
    WHY:      one line — the concrete disclosure concern or publication restriction
    FIX:      proposed replacement, or "delete", or AMBIGUOUS: <question the user must answer>
@@ -50,7 +54,7 @@ VERDICT: BLOCK (fix all findings before publish) | PASS | INCOMPLETE
 ```
 
 `INCOMPLETE` means a required instruction location or review input was
-unavailable; it is not a publication verdict.
+unavailable (not an optional glossary file); it is not a publication verdict.
 
 4. When a concrete disclosure concern meets the hygiene rules but its
    intended publication is unclear, mark the finding AMBIGUOUS and include

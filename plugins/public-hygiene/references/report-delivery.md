@@ -49,11 +49,13 @@ or the user asks for a fresh review, follow the skill's usual workflow.
    An incomplete delivery contains the reason, `VERDICT: INCOMPLETE`, and
    links to any saved records. Do not restate findings or readback from chat,
    or treat an unsaved report as a partial publication verdict.
-4. Deliver a clickable link to the report and copy its terminal `VERDICT`
-   line exactly. Do not repeat or summarize its findings, readback, or
-   checkpoints. A brief offer to apply fixes is allowed; the cold-read
-   workflow still requires author answers. If the user requests inline
-   delivery, reproduce the saved report verbatim without an extra audit.
+4. Deliver a clickable link to the report, name the reviewed file path(s)
+   when more than one file or a folder/diff was checked, and copy its
+   terminal `VERDICT` line exactly. Do not repeat or summarize its findings,
+   readback, or checkpoints. A brief offer to apply fixes is allowed; the
+   cold-read workflow still requires author answers. If the user requests
+   inline delivery (upfront or in a follow-up asking to show the results),
+   reproduce the saved report verbatim without an extra audit.
 5. On a later apply/fix request, read the report file again. Use its findings
    and the author's answers, not a remembered version of the report.
 

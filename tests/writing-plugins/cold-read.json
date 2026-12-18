@@ -64,5 +64,11 @@
     "type": "doc",
     "request": "Cold read this complete benchmark summary for software engineers.",
     "draft": "# Renderer benchmark\n\nRenderer compares UI screenshots and reports visual differences. In our benchmark, Renderer reduced false-positive alerts by 70%."
+  },
+  {
+    "id": "c12",
+    "type": "slide",
+    "request": "Cold read this complete slide deck for security graduate students. The HTML comments are speaker notes spoken with each slide.",
+    "draft": "---\nmarp: true\n---\n\n# Detector evaluation\n\n- Tested 11 phone apps and MotionProbe in the lab\n\n<!--\nWe tested eleven smartphone detector apps alongside MotionProbe, an academic prototype that analyzes Wi-Fi packet bursts to spot streaming cameras.\n-->\n\n---\n\n# Shortcomings in the benchmark\n\n1. Five-store US crawl scope\n2. Positive-review selection bias\n\n<!--\nFirst, crawling five US stores for one week misses specialty shops. Also, equal per-store quotas ignore sales volume. Finally, MotionProbe's jumping-jack calibration is unsafe when an abuser is home.\n-->"
   }
 ]

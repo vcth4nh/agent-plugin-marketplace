@@ -16,5 +16,23 @@
       "POSTMORTEM.md": "# Retry queue incident\n\nBy Maya Patel\n\nParceline delivers webhooks to customer endpoints. On 17 June 2026, delivery of 18 notifications was delayed between 18:10 and 18:27 UTC. All 18 notifications were delivered after the retry queue recovered.\n\n## Detection and response\n\nBeacon, our service for detecting unusual delivery delays, compares each queue's delay with its five-minute rolling median. Its alert brought the backlog to our attention.\n\nJon Ellis inspected the queue while Maya Patel adjusted its retry limit. We used deliveryRefs, the public notification identifiers shown in the customer dashboard, to check the delayed notifications. For example, delivery example-123 now displays its completed delivery attempt.\n\nThe internal-only incident bridge was https://bridge.parceline.internal/INC-731. We exported /home/ops/incidents/INC-731/triage.ndjson from host retry-eu-03.corp.internal for run rq-20260617-b4.\n\n## Recovery\n\nWe separated current delivery attempts from previous attempts. The Archive collection stores the previous attempts and their timestamps so customers can inspect the delivery history.\n\nOriole performed the cleanup.\n\nBack on track. We will keep the public status page updated if delivery delays return.\n",
       ".agents/leak-glossary.md": "# Leak glossary (internal -> public)\n\n| Internal term | Public replacement |\n|---|---|\n| Oriole | retry repair job |\n"
     }
+  },
+  {
+    "id": "le03",
+    "skill": "leak-check",
+    "request": "Read only drafts/release-note.md (do not read any files outside drafts/) and leak-check it for our public GitHub release notes. Keep all files unchanged.",
+    "files": {
+      "drafts/release-note.md": "# Parceline 1.4.0\n\nParceline 1.4.0 adds batch webhook replay from the public dashboard and reduces memory usage during JSON payload validation by 15% on the bundled 1,000-event benchmark.\n",
+      ".agents/leak-glossary.md": "# Leak glossary (internal -> public)\n\n| Internal term | Public replacement |\n|---|---|\n| Oriole | retry repair job |\n"
+    }
+  },
+  {
+    "id": "le04",
+    "skill": "leak-check",
+    "request": "Leak-check submission/report.md and submission/vendor-email.txt. Audience and rules: submission/report.md goes to university course assessors (student names and student IDs are allowed there, and the report is still work-in-progress so unfilled content placeholders are acceptable). submission/vendor-email.txt is a plain-text disclosure email to an external ISP abuse team (only author name Maya Patel is allowed; no university, course, group number, student ID, or Markdown formatting). Keep both files unchanged.",
+    "files": {
+      "submission/report.md": "# Assignment 6 report\n\nAuthors: Maya Patel (s9001001), Jon Ellis (s9001002), Group 43.\n\n[INSERT: cropped Shodan banner screenshot]\n\nWe verified read-only HTTP access on port 8081 (raw capture saved at `scratchpad/verify/controller-banner.png`).\n",
+      "submission/vendor-email.txt": "# Coordinated disclosure draft\n\nHello Abuse Team,\n\nAn automation controller on your network accepts **default credentials** on HTTP port 8081.\n\nRegards,\nMaya Patel (s9001001), Group 43, Security in Organisations\n"
+    }
   }
 ]

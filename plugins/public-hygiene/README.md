@@ -1,12 +1,15 @@
 # public-hygiene
 
-Documentation care and checks for public-facing text:
+Documentation care and checks for public-facing text and deliverables:
 
-- `doc-care` keeps project docs focused on their readers. See [doc-care](#doc-care).
+- `doc-care` keeps project docs focused on their readers and aligned with
+  tables, outputs, and paths. See [doc-care](#doc-care).
 - `leak-check` audits internal-context leaks: local paths, run/experiment
   IDs, infra names, ticket IDs, private provenance, private working notes,
-  private jargon, AI scaffolding.
+  private jargon, AI scaffolding, and raw markup in plain-text messages.
 - `cold-read` finds context the audience lacks. See [cold-read](#cold-read).
+- `package-check` scans folders, ZIP archives, notebooks, exported decks, and
+  PDFs for non-prose leaks and packaging defects. See [package-check](#package-check).
 
 `leak-check` has two layers:
 
@@ -64,15 +67,17 @@ skills, rules, and reviewer instructions.
 
 ## Harness notes
 
-- **Claude Code:** invoke `/public-hygiene:doc-care`, `/public-hygiene:leak-check`, or
-  `/public-hygiene:cold-read`. The bundled `external-reviewer` and
+- **Claude Code:** invoke `/public-hygiene:doc-care`,
+  `/public-hygiene:leak-check`, `/public-hygiene:cold-read`, or
+  `/public-hygiene:package-check`. The bundled `external-reviewer` and
   `cold-reader` agents provide the fresh reviews.
-- **Codex:** invoke `$public-hygiene:doc-care`, `$public-hygiene:leak-check`, or
-  `$public-hygiene:cold-read`. The review skills link the instructions for a
-  fresh subagent to read, without inheriting the conversation.
-- **Antigravity:** invoke `/doc-care`, `/leak-check`, or `/cold-read`. The
-  bundled `external-reviewer` and `cold-reader` subagents provide the fresh
-  reviews.
+- **Codex:** invoke `$public-hygiene:doc-care`, `$public-hygiene:leak-check`,
+  `$public-hygiene:cold-read`, or `$public-hygiene:package-check`. The review
+  skills link the instructions for a fresh subagent to read, without
+  inheriting the conversation.
+- **Antigravity:** invoke `/doc-care`, `/leak-check`, `/cold-read`, or
+  `/package-check`. The bundled `external-reviewer` and `cold-reader`
+  subagents provide the fresh reviews.
 
 On Claude Code 2.1.271 or later, the bundled reviewers use `omitClaudeMd`
 to exclude initial user, project, and local instructions. Antigravity's
@@ -99,7 +104,8 @@ for fallback behavior and review constraints.
 
 Use [doc-care](skills/doc-care/SKILL.md) for public or internal project docs,
 including changes made during implementation. It checks what belongs in
-each doc and where facts should be maintained.
+each doc, where facts should be maintained, and whether prose and captions
+match current tables, figures, outputs, CLI flags, and paths.
 
 A review request returns findings and proposed edits. An edit request
 applies the rules within that task's scope and reports each added line
@@ -113,13 +119,17 @@ not modify those instructions.
 
 ```text
 Leak check this commit message: <paste>
+Leak check before commit
 Leak check and fix this text: <paste>
 Leak check paper/intro.tex          # high-stakes → fresh subagent reviewer
 Is this update safe to email to our customers?
 ```
 
-The reviewer receives any audience, venue, or sharing restrictions you specify,
-such as an anonymity requirement for a submission.
+The reviewer receives any audience, venue, or sharing restrictions you
+specify, including per-file rules when checking multiple deliverables at once
+and work-in-progress placeholder allowances before finalization. Multi-file
+reports include `SOURCE:` on each finding and list the checked files with the
+verdict.
 
 ## Per-repo glossary (recommended)
 
@@ -157,8 +167,10 @@ Slides and documents get different standards:
   link or name. The check reads those documents before it flags a term.
 - **Slides** may leave facts to the speaker. A gap is fine when your script
   covers it by that slide: speaker notes in the deck, or a script file you
-  name. A slide that misleads on its own, such as a "we" that reads as your
-  team when you mean the whole industry, must change on the slide.
+  name. Spoken callbacks in the script must also be introduced by that slide,
+  and numbered slide cards must agree with the same-slide script. A slide that
+  misleads on its own, such as a "we" that reads as your team when you mean
+  the whole industry, must change on the slide.
 
 The type comes from the file and your request. High-stakes text goes to a
 fresh subagent reviewer with a limited handoff of audience-reachable text
@@ -206,13 +218,39 @@ verify that the reviewer followed the sequence. See the
 [mode procedures](references/reader-modes.md) for supported inputs and
 forward-reference handling.
 
+## package-check
+
+Use [package-check](skills/package-check/SKILL.md) on a folder, `.zip`,
+`.ipynb`, `.pptx`, `.pdf`, or plain-text email draft before shipping or
+submitting it. Its bundled Python 3 helper inspects container contents and
+metadata read-only:
+
+- Workspace, agent, and backup residue (`AGENTS.md`, `.claude/`, `.agents/`,
+  `.local/`, `scratchpad/`, `backup*`, `__pycache__/`, `.pyc`, `.DS_Store`,
+  `.env`).
+- Local filesystem paths embedded in `.pyc` bytecode, `.pdf` files, or
+  `.pptx` XML.
+- Relative links in Markdown or notebooks that escape the deliverable root or
+  target missing files.
+- Jupyter notebook `metadata.execution` timestamps, non-standard virtualenv
+  kernel names, non-consecutive `execution_count` values, empty trailing
+  cells, and unfinished placeholder cells.
+- Skipped slides (`show="0"`) left inside exported `.pptx` files, and raw
+  Markdown syntax left inside plain-text deliverables (`--plain-text`).
+
+```text
+package-check dist/submission.zip
+package-check report.ipynb
+package-check --plain-text drafts/disclosure-email.txt
+```
+
 ## Pipeline order
 
 For project docs, apply `doc-care` during editing, then follow the
 publication checks:
 
 ```text
-cold-read -> answer its questions, apply -> deslop / academic-voice -> leak-check -> publish
+cold-read -> answer its questions, apply -> deslop / academic-voice / spoken-voice -> leak-check -> package-check -> publish
 ```
 
 Run `cold-read` while the author can still answer readers' questions.
@@ -224,7 +262,8 @@ changes the audience and calls for a fresh check.
 
 ## Scope
 
-This plugin covers document placement, context leaks, and missing context.
+This plugin covers document placement, context leaks, missing context, and
+non-prose deliverable metadata.
 For actual secrets (keys, tokens), run [gitleaks](https://github.com/gitleaks/gitleaks)
 or equivalent in CI. Never leave credentials to an LLM. The publication
 checks have no rule-based commit hook yet; a commit-message denylist hook

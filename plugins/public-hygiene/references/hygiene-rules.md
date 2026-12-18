@@ -53,7 +53,16 @@ or awkward prose alone belong to context or style review, not leak findings.
 | provenance | Attribution that exposes private communications or relationships: "as discussed in the private incident channel" | State the public rationale. Preserve bylines and participant attribution relevant to the intended genre; a person's name alone is not evidence of private provenance. |
 | dev-log | Private working notes or scrap left in the deliverable: "hack for demo", unaddressed TODO/FIXME, abandoned alternatives unrelated to its purpose | Remove the working notes; preserve deliberate public history, evidence, and design rationale. |
 | jargon | Jargon, acronyms, or codenames supported as private/internal by the glossary, an explicit designation, or concrete private context | Use the approved glossary replacement or ask how to generalize. Defining a private name does not clear it for publication. |
-| meta | AI/session scaffolding: "Here is the updated...", placeholders, tool or session references | Emit only the finalized deliverable. |
+| meta | AI/session scaffolding ("Here is the updated...", placeholders, tool or session references) or raw source markup (such as `#` headings or `**bold**` Markdown) left inside an explicitly plain-text deliverable like an email | Emit only the finalized deliverable in its target format. |
+
+When the user explicitly states that a draft is still work-in-progress (or
+that unfinished content placeholders are acceptable for this pass), still
+audit every disclosure category above, including private paths or working
+notes embedded inside placeholder brackets (`[INSERT: see scratchpad/foo.md]`),
+as findings, while listing pure unfilled content slots (`<date>`,
+`[INSERT: screenshot]`) separately as open draft placeholders that do not by
+themselves trigger a `BLOCK` verdict. Without that explicit user instruction,
+all placeholders remain `meta` or `dev-log` findings.
 
 Apply the same evidence test to documented service coordinates and paths:
 absolute syntax alone does not establish a private working
