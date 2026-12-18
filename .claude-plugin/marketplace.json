@@ -4,15 +4,15 @@
     "name": "vcth4nh"
   },
   "metadata": {
-    "version": "0.1.11",
+    "version": "0.1.12",
     "description": "Public agent skills and plugins by vcth4nh"
   },
   "plugins": [
     {
       "name": "anti-slop",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "source": "./plugins/anti-slop",
-      "description": "Remove AI-slop tone from prose. Three skills: deslop for engineering prose and code comments, academic-voice for paper prose with per-repo voice matching, and spoken-voice for presentation slides and spoken talk scripts. Ships an opt-in Claude Code ASD-STE100 output style.",
+      "description": "Remove AI-slop tone from prose. Two skills: deslop for written technical prose and code comments (with optional per-repo voice matching), and spoken-voice for presentation slides and spoken talk scripts. Ships an opt-in Claude Code ASD-STE100 output style.",
       "author": {
         "name": "vcth4nh"
       },
@@ -21,7 +21,7 @@
     },
     {
       "name": "public-hygiene",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "source": "./plugins/public-hygiene",
       "description": "Maintain project documentation and check public-facing text and deliverables before they ship. doc-care keeps docs focused on their readers and aligned with tables and outputs. leak-check finds internal-context leaks and delegates high-stakes text to a fresh reviewer. cold-read finds context the audience lacks across documents and slide/script pairs. package-check scans folders, ZIP archives, notebooks, decks, and PDFs for bytecode paths, workspace residue, escaping links, and metadata leaks.",
       "author": {

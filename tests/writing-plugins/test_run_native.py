@@ -20,6 +20,7 @@ class RunNativeDryRunTests(unittest.TestCase):
         self.manifest.write_text(
             json.dumps([
                 {"id": "style-spoken", "source": "sample.md", "mode": "spoken"},
+                {"id": "style-academic-alias", "source": "sample.md", "mode": "academic"},
                 {"id": "review-doc-care", "source": "sample.md", "mode": "doc-care"},
                 {"id": "review-package", "source": "sample.md", "mode": "package"},
                 {"id": "review-leak", "source": "sample.md", "mode": "leak"},
@@ -52,6 +53,11 @@ class RunNativeDryRunTests(unittest.TestCase):
                 invocation = json.loads((spoken_run / "invocation.json").read_text(encoding="utf-8"))
                 if backend == "agy":
                     self.assertTrue(prompt.startswith("/spoken-voice "))
+                    self.assertTrue(
+                        (out / "runs/style-academic-alias/prompt.txt")
+                        .read_text(encoding="utf-8")
+                        .startswith("/deslop ")
+                    )
                     self.assertIn("--add-dir", invocation["command"])
                     self.assertTrue(
                         (spoken_run / "agy-plugin-ws/.agents/plugins/anti-slop/plugin.json").is_file()

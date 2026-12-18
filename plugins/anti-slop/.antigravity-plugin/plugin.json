@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "anti-slop",
   "displayName": "Anti-Slop",
-  "version": "0.4.0",
-  "description": "Remove AI-slop tone from prose. Three skills: deslop for engineering prose and code comments, academic-voice for paper prose with per-repo voice matching, and spoken-voice for presentation slides and spoken talk scripts.",
+  "version": "0.5.0",
+  "description": "Remove AI-slop tone from prose. Two skills: deslop for written technical prose and code comments (with optional per-repo voice matching), and spoken-voice for presentation slides and spoken talk scripts.",
   "author": {
     "name": "vcth4nh"
   },
@@ -12,7 +12,7 @@
   "keywords": ["writing", "style", "anti-slop", "prose", "humanizer", "slides", "speech", "skill"],
   "suggestedPrompts": [
     "Deslop this README section",
-    "Rewrite this paragraph in academic-voice",
+    "Deslop comments in src/app.py",
     "Make these speaker notes sound natural aloud with spoken-voice"
   ]
 }

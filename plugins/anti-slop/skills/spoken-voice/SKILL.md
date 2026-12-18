@@ -82,9 +82,9 @@ Claude Code: `/anti-slop:spoken-voice`. Codex: `$anti-slop:spoken-voice`. Antigr
 
 - Preserve meaning and facts. Never invent results, numbers, baselines, or
   critiques to fill speaking time.
-- Protect non-prose spans: code blocks, inline code, commands, math, LaTeX
-  macros, slide layout directives/front matter, paths, and link targets stay
-  byte-identical.
+- Leave all non-prose spans byte-identical, including code, math, markup and
+  citation tags, slide layout directives/frontmatter, tables, paths, URLs, and
+  direct quotes.
 - Unlike written `deslop`, a spoken script may expand slightly when unpacking
   dense table shorthand or noun stacks for listeners or meeting a stated
   speaking-time target, using only facts already present in the source or

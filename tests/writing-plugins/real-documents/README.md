@@ -45,8 +45,9 @@ Setup files install private context such as a leak glossary without naming
 it as a public companion. A source alone defaults to its basename.
 
 Modes: `ordinary`, `comprehension`, `sequential`,
-`sequential-comprehension`, `doc-care`, `package`, `deslop`, `academic`,
-`spoken`, and `leak`.
+`sequential-comprehension`, `doc-care`, `package`, `deslop`, `academic`
+(legacy alias routing retained paper manifests to `deslop`), `spoken`, and
+`leak`.
 Style cases (`deslop`, `academic`, `spoken`) explicitly edit an isolated
 copy. Review cases leave source and companion copies unchanged. The native
 parent performs sequential chunk preparation; the runner does not prepare

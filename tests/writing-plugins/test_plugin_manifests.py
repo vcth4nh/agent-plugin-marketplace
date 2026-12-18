@@ -130,7 +130,7 @@ class PluginManifestAndAgentTests(unittest.TestCase):
 
     def test_expected_skills_have_valid_frontmatter(self):
         expected = {
-            "anti-slop": ["academic-voice", "deslop", "spoken-voice"],
+            "anti-slop": ["deslop", "spoken-voice"],
             "public-hygiene": ["cold-read", "doc-care", "leak-check", "package-check"],
         }
         for plugin, skills in expected.items():

@@ -3,18 +3,13 @@
 This file is a private, local style reference. Do not republish borrowed
 excerpts, and keep the file out of any published archive.
 
-The `deslop` and `academic-voice` skills match the RHYTHM, sentence-length
-variation, and concreteness of these samples (their register, not the writer's
-identity). They never copy distinctive phrases.
+The `deslop` skill matches the RHYTHM, sentence-length variation, and
+concreteness of these samples (their register, not the writer's identity). It
+never copies distinctive phrases.
 
-## Engineering prose (docs, READMEs, commit bodies)
-<!-- Paste 2-3 body paragraphs of engineering prose you admire. Skip intros
+## Reference prose (docs, reports, papers, commit bodies)
+<!-- Paste 2-3 body paragraphs of technical prose you admire. Skip intros
      and conclusions; sample the explanatory middle. -->
-
-[PASTE HERE]
-
-## Paper prose (methods/results register)
-<!-- Paste 2-3 explanatory body paragraphs in your target venue's register. -->
 
 [PASTE HERE]
 

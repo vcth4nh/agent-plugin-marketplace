@@ -92,4 +92,4 @@ Claude Code: `/public-hygiene:package-check`. Codex: `$public-hygiene:package-ch
 
 Run `package-check` as the final pre-release or pre-submission gate on the
 assembled folder, `.ipynb`, `.pptx`, `.pdf`, or `.zip`, after `cold-read`,
-style passes (`deslop`, `academic-voice`, `spoken-voice`), and `leak-check`.
+style passes (`deslop`, `spoken-voice`), and `leak-check`.

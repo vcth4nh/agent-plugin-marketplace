@@ -1,6 +1,6 @@
 {
   "name": "public-hygiene",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Maintain project documentation and check public-facing text and deliverables before they ship. doc-care keeps docs focused on their readers and aligned with tables and outputs. leak-check finds internal-context leaks and delegates high-stakes text to a fresh reviewer. cold-read finds context the audience lacks across documents and slide/script pairs. package-check scans folders, ZIP archives, notebooks, decks, and PDFs for bytecode paths, workspace residue, escaping links, and metadata leaks.",
   "author": {
     "name": "vcth4nh"

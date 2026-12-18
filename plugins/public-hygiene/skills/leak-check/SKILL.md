@@ -118,8 +118,8 @@ report.
 
 ## Ordering
 
-Run on final text only. Style passes (`deslop`, `academic-voice`) rewrite
-sentences — they run before this gate, never after it.
+Run on final text only. Style passes (`deslop`, `spoken-voice`) rewrite
+sentences, so they run before this gate, never after it.
 
 ## Glossary template (`.agents/leak-glossary.md`)
 

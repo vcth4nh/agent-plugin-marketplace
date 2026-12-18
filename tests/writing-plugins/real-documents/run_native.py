@@ -42,7 +42,8 @@ MODES = {
     "doc-care": ("public-hygiene", "doc-care", ""),
     "package": ("public-hygiene", "package-check", ""),
     "deslop": ("anti-slop", "deslop", ""),
-    "academic": ("anti-slop", "academic-voice", ""),
+    # Legacy alias so retained historical benchmark manifests stay runnable.
+    "academic": ("anti-slop", "deslop", ""),
     "spoken": ("anti-slop", "spoken-voice", ""),
     "leak": ("public-hygiene", "leak-check", ""),
 }

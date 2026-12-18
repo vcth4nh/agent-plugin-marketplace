@@ -26,8 +26,9 @@ dispatch and fallback behavior.
 - [cold-read.json](cold-read.json) contains reader requests and drafts,
   including bidirectional slide-to-script consistency.
 - [anti-slop.json](anti-slop.json) contains style requests and drafts across
-  `deslop` (including anti-clipping, typography, untested-scope protection,
-  and `deslop comments`), `academic-voice`, and `spoken-voice`.
+  `deslop` (including LaTeX/math and bound preservation, anti-clipping,
+  typography, untested-scope protection, and `deslop comments`) and
+  `spoken-voice`.
 - [doc-care.json](doc-care.json) contains documentation alignment, stale
   link/command update, and document-role routing cases.
 - [rubrics.json](rubrics.json) contains the semantic expectations for

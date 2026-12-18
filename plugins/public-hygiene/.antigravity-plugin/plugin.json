@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "public-hygiene",
   "displayName": "Public Hygiene",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Maintain project documentation and check public-facing text and deliverables before they ship: doc-care keeps docs focused, leak-check audits internal-context leaks, cold-read finds missing audience context, and package-check scans folders, archives, and notebooks for non-prose leaks.",
   "author": {
     "name": "vcth4nh"

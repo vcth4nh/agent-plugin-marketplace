@@ -250,7 +250,7 @@ For project docs, apply `doc-care` during editing, then follow the
 publication checks:
 
 ```text
-cold-read -> answer its questions, apply -> deslop / academic-voice / spoken-voice -> leak-check -> package-check -> publish
+cold-read -> answer its questions, apply -> deslop / spoken-voice -> leak-check -> package-check -> publish
 ```
 
 Run `cold-read` while the author can still answer readers' questions.

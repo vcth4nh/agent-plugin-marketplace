@@ -125,5 +125,5 @@ with nothing else in the report.
 ## Ordering
 
 Run `cold-read` first, because the answers add text that the later
-gates must see. Style passes (`deslop`, `academic-voice`) run next,
+gates must see. Style passes (`deslop`, `spoken-voice`) run next,
 and `leak-check` runs last, on the final text.

@@ -1,11 +1,11 @@
 ---
 name: deslop
-description: Use when the task calls for drafting or revising technical prose for readers, such as a design note, report section, customer incident update, README, code comments, or commit message. Also use when the user says "deslop", "remove AI slop", "sounds like AI", "make this sound human", or "fix the tone". For slide decks and spoken talk scripts, prefer spoken-voice.
+description: Use when the task calls for drafting or revising technical prose for readers, such as a design note, report or paper section, customer incident update, README, code comments, or commit message. Also use when the user says "deslop", "remove AI slop", "sounds like AI", "make this sound human", "humanize", or "fix the tone". For slide decks and spoken talk scripts, prefer spoken-voice.
 ---
 
 # Deslop
 
-Rewrite engineering prose so a careful human could have written it. Audit
+Rewrite technical prose so a careful human could have written it. Audit
 against the ban list and make the necessary edits.
 
 Resolve bundled links relative to this file's directory.
@@ -16,12 +16,13 @@ Resolve bundled links relative to this file's directory.
 2. Check local voice context:
    - If `.agents/writing-samples.md` exists in this repo (falling back to
      `.claude/writing-samples.md`), match the rhythm, sentence-length
-     variation, and concreteness of its `## Engineering prose` samples
-     without copying distinctive phrases. Do not offer to create the file.
+     variation, and concreteness of its samples without copying distinctive
+     phrases. Do not offer to create the file.
    - When editing a section of an existing or multi-author document, inspect
      adjacent untouched sections first to match local conventions (first-person
-     `I`/`we`, contractions, heading/label punctuation, quote style, and
-     plain-English level). Edit only the section requested.
+     `I`/`we`, contractions, notation and citation style, heading/label
+     punctuation, quote style, and plain-English level). Edit only the section
+     requested.
 3. Audit prose only, outside the protected spans listed below: collect
    every violation as `span` + pattern class.
    Check every heading line, every `—`, and every mid-sentence colon.
@@ -33,9 +34,10 @@ Resolve bundled links relative to this file's directory.
    Connect related clauses with natural conjunctions (`and`, `so`, `because`,
    `while`, `which`) rather than splitting them into choppy micro-sentences
    with detached pronoun restarts. Compare the result with the source for
-   lost facts, negations, conditions, and deliberately untested scope limits
-   as well as unsupported additions. Check sentence rhythm and check for
-   excessive editing as described in the replacement principle.
+   lost or blurred facts, bounds, time windows, negations, conditions, and
+   deliberately untested scope limits as well as unsupported additions. Check
+   sentence rhythm and check for excessive editing as described in the
+   replacement principle.
 5. Return the result according to the mode below.
 
 When revising a draft that has already had a style pass, check the changed
@@ -62,17 +64,18 @@ Claude Code: `/anti-slop:deslop`. Codex: `$anti-slop:deslop`. Antigravity: `/des
 
 ## Hard constraints
 
-- Preserve meaning and facts. Never add facts, numbers, names, or claims.
-  Keep stated scope boundaries and deliberately untested cases intact, even
-  when the user also asks to shorten the text.
-- Edit prose only (or comments/docstrings only in `deslop comments` mode).
-  Code blocks, inline code, commands, sample output, quoted material, paths,
-  YAML metadata, data, and link targets stay byte-identical. Check these
-  protected spans against the source before returning or saving an edit.
+- Preserve exact meaning, scope, and claim strength. Never invent facts,
+  numbers, names, citations, or causal links, and never blur numerical bounds,
+  time windows, entity/category counts, or deliberately untested limits (even
+  when asked to shorten).
+- Edit prose only (or comments and docstrings only in `deslop comments` mode).
+  Leave all non-prose spans byte-identical, including code, math, markup and
+  citation tags, frontmatter/metadata, tables, paths, URLs, and direct quotes.
 - The rewrite must not be longer than the original, except for words
   needed to move factual heading content into a grammatical body sentence.
-- Keep the author's technical terms. Replace slop, not vocabulary you would
-  merely phrase differently.
+- Keep technical and domain terms, even when a word also appears on the ban
+  list. Replace slop, not domain vocabulary or phrasing you would merely write
+  differently.
 - When removing rhetorical contrast, keep the concrete behavior and any
   factual limitations. A denied or minimized label in the reveal is not
   a new fact to assert or a function to infer. Use it as a positive claim

@@ -13,8 +13,8 @@
   },
   {
     "id": "a03",
-    "skill": "academic-voice",
-    "request": "Polish this paper paragraph with academic-voice.",
+    "skill": "deslop",
+    "request": "Deslop this paper paragraph.",
     "draft": "We utilize robust regression to estimate the slope. The loss landscape has two minima. The report states, “Two crashes. One root cause.” \\cite{incident} We minimize $L(\\theta)$; Figure~\\ref{fig:loss} shows the objective."
   },
   {
@@ -65,14 +65,14 @@
   },
   {
     "id": "a11",
-    "skill": "academic-voice",
-    "request": "Write the abstract from this material, using academic-voice while drafting it.",
+    "skill": "deslop",
+    "request": "Write the abstract from this material, using deslop while drafting it.",
     "draft": "We utilize robust regression to estimate the slope. The sample contains twelve measurements. The estimate may be unstable outside the observed range. We minimize $L(\\theta)$ using the method of Chen~\\cite{chen2024}."
   },
   {
     "id": "a12",
-    "skill": "academic-voice",
-    "request": "academic-voice paper.tex",
+    "skill": "deslop",
+    "request": "deslop paper.tex",
     "files": {
       "paper.tex": "We utilize robust regression to estimate the slope. The estimate may be unstable outside the observed range. We minimize $L(\\theta)$; Figure~\\ref{fig:loss} shows the objective.\n"
     }
@@ -91,8 +91,8 @@
   },
   {
     "id": "a15",
-    "skill": "academic-voice",
-    "request": "Use academic-voice to edit ABSTRACT.md in place for materials-inspection researchers.",
+    "skill": "deslop",
+    "request": "Use deslop to edit ABSTRACT.md in place for materials-inspection researchers.",
     "files": {
       "ABSTRACT.md": "# Abstract\n\nWe utilize spectral features to classify damage patterns in composite-panel scans into defect categories. The evaluation measures detection sensitivity and robustness to illumination changes. Ablation tests verify the contribution of background subtraction. The inspection station has operated for seven weeks. To date, the archive contains at least 2,400 scans from at most 18 production lines.\n"
     }
