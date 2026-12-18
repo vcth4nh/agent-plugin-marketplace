@@ -57,6 +57,11 @@ class PluginManifestAndAgentTests(unittest.TestCase):
             (REPO_ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8")
         )
         marketplace_by_name = {entry["name"]: entry for entry in marketplace["plugins"]}
+        self.assertEqual(
+            sorted(p.name for p in PLUGINS_ROOT.iterdir() if p.is_dir()),
+            list(AGY_PLUGINS),
+        )
+        self.assertEqual(sorted(marketplace_by_name), list(AGY_PLUGINS))
 
         for plugin in AGY_PLUGINS:
             with self.subTest(plugin=plugin):
